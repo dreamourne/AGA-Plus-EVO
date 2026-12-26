@@ -1,4 +1,10 @@
-﻿![AGA Plus — помощник руления для Assetto Corsa EVO](docs/banner.png)
+> **Автор оригинального мода — adam10603**
+>
+> Основу AGA Plus составляет [Advanced Gamepad Assist для Assetto Corsa](https://www.overtake.gg/downloads/advanced-gamepad-assist.62485/). Основную работу над ассистентом проделал **adam10603**. Я портировал мод на **Assetto Corsa EVO** и доработал его с помощью **Codex**.
+>
+> **Этот порт полностью бесплатный. Я не принимаю деньги.** Если хотите поблагодарить автора оригинала, [поддержите adam10603 через PayPal](https://www.paypal.com/paypalme/adam10603).
+
+![AGA Plus — помощник руления для Assetto Corsa EVO](docs/banner.png)
 
 <p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README.md">English</a></p>
 
@@ -30,6 +36,8 @@ AGA Plus помогает рулить левым стиком в **Assetto Cors
 *Тема Motorsport, демонстрационные данные. Белая линия показывает положение стика, жёлтая — команду, которую получает EVO.*
 
 ## Default и Drift
+
+> **Drift — экспериментальный режим (Heavily Experimental).** Я добавил его, чтобы из интереса попробовать дрифт на стике в симуляторе. Поведение машины может быть непредсказуемым. Полноценный дрифт на руле этот режим не заменит.
 
 | | Default / Обычный | Drift / Дрифт |
 | --- | --- | --- |

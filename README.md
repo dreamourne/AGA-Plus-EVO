@@ -1,4 +1,10 @@
-﻿![AGA Plus — Advanced Gamepad Assist for Assetto Corsa EVO](docs/banner.png)
+> **Original mod by adam10603**
+>
+> AGA Plus is based on [Advanced Gamepad Assist for Assetto Corsa](https://www.overtake.gg/downloads/advanced-gamepad-assist.62485/). **adam10603** did the bulk of the work on the steering assist. I ported the mod to **Assetto Corsa EVO** and built on it with help from **Codex**.
+>
+> **This port is completely free. I don’t accept payments or donations.** If you’d like to thank the original author, [support adam10603 on PayPal](https://www.paypal.com/paypalme/adam10603).
+
+![AGA Plus — Advanced Gamepad Assist for Assetto Corsa EVO](docs/banner.png)
 
 <p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
 
@@ -30,6 +36,8 @@ AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa E
 *Motorsport theme / Sample telemetry. White shows the stick, yellow shows the output sent to EVO.*
 
 ## Default vs Drift
+
+> **Drift is a heavily experimental mode.** I built it to explore what drifting with a thumbstick feels like in a simulator. Handling can be unpredictable. It’s no substitute for drifting with a steering wheel.
 
 | | Default | Drift |
 | --- | --- | --- |
