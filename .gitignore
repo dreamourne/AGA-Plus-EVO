@@ -1,0 +1,27 @@
+﻿/dist/
+/build/
+/Cars/
+/Backup-*/
+/SteeringLocks/
+*.ini
+!/presets/AC Test.ini
+!/presets/EVO Original.ini
+*.bak
+*.invalid-*
+*.tmp-*
+*.csv
+*.log
+*.exe
+*.zip
+*.dll
+*.pdb
+Welcome.rc1
+AGA-Plus-*.txt
+.vs/
+Thumbs.db
+Desktop.ini
+Welcome.rc2
+!/presets/Stable.ini
+!/presets/Loose.ini
+!/presets/Drift.ini
+!/presets/Author's Preference.ini

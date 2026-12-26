@@ -1,0 +1,23 @@
+﻿AGA Plus    /    1.3.0-beta.1    /    Windows x64
+
+English is the default. Choose Русский on first launch or in Settings (gear icon). The selection is saved.
+
+1. Exit existing AGA copies from the tray. Extract the whole ZIP into a new writable folder. Run AGAPlus.exe. No installer or administrator rights are needed for AGA Plus.
+2. Connect one XInput pad. For DualShock 4 / DualSense, configure one Xbox-style virtual controller in your mapper first. Avoid two simultaneous remappers. Check the XInput slot in EVO > Diagnostics. Native DirectInput is unsupported.
+3. Install vJoy x64 separately if needed. https://github.com/BrunnerInnovation/vJoy/releases
+   Configure vJoy > select an unused ID (normally 1) > enable X > apply. Restart Windows if requested. Use Refresh in AGA Plus. Leave Auto Calibration off until steering works.
+4. In Assetto Corsa EVO controls select the steering axis assignment. Remove any duplicate steering mapping on the physical stick. Keep throttle and brake on the pad. In AGA Plus > EVO, choose Bind steering axis outside a drive. Confirm, then focus the game's assignment field within 8 seconds. A one-second virtual steering pulse follows. Esc in AGA Plus cancels. Check centre and direction while parked. Skip this if already bound.
+5. After verifying steering, enable Auto Calibration in Settings. Geometry, front slip adaptation and range correction are enabled in Advanced by default. Enter a car, keep EVO focused, stay parked and leave stick and gas released for about 6 seconds. The virtual wheel turns right to full lock and returns. Press the brake to cancel. If needed choose Recheck range and return to the game. Values are per car.
+6. Default starts automatically. Enable Drift on Assist for angle support. Hover for tips. Use the palette for themes. Settings includes language, startup, opacity, calibration, diagnostics and reset. Zero vibration turns off feedback. Save changes before exiting.
+
+No output? In EVO > Diagnostics use Find axes, choose an ID marked OK, then Apply devices while parked. Close other feeders if Busy. Auto holds the first pad slot until restart. No telemetry in the menus is normal. Check that Drive is active. Restart AGA after repairing the driver.
+
+To roll back, disable EVO auto-start first, exit via the tray and launch your previous folder. Reports and CSV are local. Check car IDs and telemetry before sharing. See NOTICES.md and LICENSE.txt.
+
+Select a preset on Assist. Use Presets to save and link it to the current car. Linked presets load automatically. Drift has the same steering settings as AC Test. Turn on Drift separately for angle support.
+
+During a live drive with a gamepad, the Windows cursor hides over the focused EVO window after 1.5 seconds of inactivity. Move the mouse to restore it.
+
+On the EVO tab, the button above Settings and Diagnostics mirrors the calibration action in Settings. Park, choose Recheck range, then focus the game. For manual lock measurement, turn Auto Calibration off and choose Recalibrate steering.
+
+Beta 1 reads the current EVO log in Saved Games/ACE/Logs. Auto calibration may start during the first 20 seconds after entering Drive from garage, pits or a supported server list. Resume and HUD refresh do not rearm it. If the window expires, use the EVO tab while stopped. Without a confirmed page, measurement and the binding pulse are blocked. Bind from EVO control settings opened from the main menu. Game log buffering can delay detection.
