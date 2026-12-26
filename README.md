@@ -6,6 +6,8 @@
 
 ![AGA Plus — Advanced Gamepad Assist for Assetto Corsa EVO](docs/banner.png)
 
+<p align="center"><a href="https://www.youtube.com/watch?v=9uv4o8JHpyQ"><strong>Watch AGA Plus in action on YouTube</strong></a></p>
+
 <p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
 
 AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa EVO**. It uses live car data to limit steering at speed and help you countersteer. When you want to hold a slide, switch on Drift and ease off the stick. You still control the pedals and gears.

@@ -6,6 +6,8 @@
 
 ![AGA Plus — помощник руления для Assetto Corsa EVO](docs/banner.png)
 
+<p align="center"><a href="https://www.youtube.com/watch?v=9uv4o8JHpyQ"><strong>Смотреть AGA Plus в деле на YouTube</strong></a></p>
+
 <p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README.md">English</a></p>
 
 AGA Plus помогает рулить левым стиком в **Assetto Corsa EVO**. По телеметрии автомобиля программа ограничивает выворот на скорости и помогает поймать занос. Если хочется удерживать угол, включите «Дрифт» и плавно отпустите стик. Газ, тормоз и переключение передач остаются за вами.
