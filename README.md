@@ -1,10 +1,10 @@
 ﻿![AGA Plus — Advanced Gamepad Assist for Assetto Corsa EVO](docs/banner.png)
 
-<p align="center"><strong>v1.3.0-beta.1</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
+<p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
 
 AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa EVO**. It uses live car data to limit steering at speed and help you countersteer. When you want to hold a slide, switch on Drift and ease off the stick. You still control the pedals and gears.
 
-**Get the beta** — Open **Releases → v1.3.0-beta.1 → Assets** and choose `AGA-Plus-v1.3.0-beta.1-Portable.zip`. The two *Source code* archives require a build.
+**[Download AGA Plus v1.3.0 for Windows x64](https://github.com/dreamourne/AGA-Plus-EVO/releases/download/v1.3.0/AGA-Plus-v1.3.0-Portable.zip)** / [Release notes](https://github.com/dreamourne/AGA-Plus-EVO/releases/tag/v1.3.0). The two *Source code* archives require a build.
 
 [Setup guide](docs/INSTALL.md) / [Driving modes](#default-vs-drift) / [Calibration](#automatic-calibration) / [Troubleshooting](docs/TROUBLESHOOTING.md) / [Changes](CHANGELOG.md)
 
@@ -48,7 +48,7 @@ Tune **Angle hold** for support, **Transition speed** for direction changes and 
 
 ![Simulated steering sweep, measured road wheel angle and saved range](docs/calibration.gif)
 
-*Simulation using the beta calibration code. The car reaches 32° before the virtual axis reaches 100%. AGA Plus saves a 72.3% range for this example car.*
+*Simulation using the calibration code. The car reaches 32° before the virtual axis reaches 100%. AGA Plus saves a 72.3% range for this example car.*
 
 After checking the binding, enable **Settings → Auto Calibration**. Enter **Drive** with EVO focused. Stay parked, centre the stick and release the pedals for about five seconds. **The virtual wheel turns fully right, then returns to centre. Press the brake to cancel.** EVO still receives throttle and buttons. Movement or losing the live session interrupts measurement.
 
@@ -67,7 +67,7 @@ Use the palette for Motorsport or Teal, and the gear for language, calibration a
 
 </details>
 
-## Beta notes
+## Known limitations
 
 The EXE is unsigned. DirectInput-only controllers need an XInput mapping. EVO updates or delayed log writes can affect detection. If the game screen cannot be confirmed, automatic measurement and the binding pulse are blocked. See [test coverage and open checks](docs/TESTING.md).
 

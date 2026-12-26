@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.3.0
+
+First standard GitHub release with a versioned Windows x64 portable build, six presets and direct download links. Steering, Drift and calibration behaviour are unchanged from v1.3.0-beta.1.
+
 ## 1.3.0-beta.1
 
 - Package the RC4 steering, Drift, Drive detection and continuous calibration for public testing.

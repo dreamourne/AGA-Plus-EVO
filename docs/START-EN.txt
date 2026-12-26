@@ -1,4 +1,4 @@
-﻿AGA Plus    /    1.3.0-beta.1    /    Windows x64
+﻿AGA Plus    /    1.3.0    /    Windows x64
 
 English is the default. Choose Русский on first launch or in Settings (gear icon). The selection is saved.
 
@@ -20,4 +20,4 @@ During a live drive with a gamepad, the Windows cursor hides over the focused EV
 
 On the EVO tab, the button above Settings and Diagnostics mirrors the calibration action in Settings. Park, choose Recheck range, then focus the game. For manual lock measurement, turn Auto Calibration off and choose Recalibrate steering.
 
-Beta 1 reads the current EVO log in Saved Games/ACE/Logs. Auto calibration may start during the first 20 seconds after entering Drive from garage, pits or a supported server list. Resume and HUD refresh do not rearm it. If the window expires, use the EVO tab while stopped. Without a confirmed page, measurement and the binding pulse are blocked. Bind from EVO control settings opened from the main menu. Game log buffering can delay detection.
+AGA Plus 1.3.0 reads the current EVO log in Saved Games/ACE/Logs. Auto calibration may start during the first 20 seconds after entering Drive from garage, pits or a supported server list. Resume and HUD refresh do not rearm it. If the window expires, use the EVO tab while stopped. Without a confirmed page, measurement and the binding pulse are blocked. Bind from EVO control settings opened from the main menu. Game log buffering can delay detection.

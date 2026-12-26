@@ -6,10 +6,10 @@ using System.Diagnostics;
 using System.Reflection;
 [assembly:AssemblyVersion("1.3.0.0")]
 [assembly:AssemblyFileVersion("1.3.0.0")]
-[assembly:AssemblyInformationalVersion("1.3.0-beta.1")]
+[assembly:AssemblyInformationalVersion("1.3.0")]
 [assembly:AssemblyProduct("AGA Plus")]
 partial class AGA {
- const string Build="AGA Plus 1.3.0-beta.1";
+ const string Build="AGA Plus 1.3.0";
  partial class Feed {
   public double Age(double t){return first?-1:(t-changed)*1000;}
   public Feed Snapshot(){var f=(Feed)MemberwiseClone();f.file=null;f.view=null;return f;}

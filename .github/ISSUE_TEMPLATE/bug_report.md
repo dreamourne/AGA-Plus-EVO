@@ -1,7 +1,7 @@
 ﻿---
 name: Bug report
 about: Report an AGA Plus issue
-title: "[Beta 1] "
+title: "[AGA Plus 1.3.0] "
 ---
 
 ### Expected and actual result

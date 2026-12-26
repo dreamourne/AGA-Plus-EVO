@@ -1,10 +1,10 @@
-﻿# Beta 1 verification
+﻿# AGA Plus 1.3.0 verification
 
 Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test output includes a temporary directory for screenshots. Hardware is simulated unless a developer explicitly enables the optional read-only device check.
 
 | Check | Scope and result |
 | --- | --- |
-| Baseline | The beta checks pinned RC4 source regions including the continuous sweep and brake cancellation. Check-Steering.ps1 normalizes line endings and surrounding whitespace. |
+| Baseline | The release checks pinned RC4 source regions including the continuous sweep and brake cancellation. Check-Steering.ps1 normalizes line endings and surrounding whitespace. |
 | Runtime | Fake inputs, disconnect, reconnect, write failure, watchdog, direct input, assisted range, bypass, shutdown and reports passed. |
 | Calibration | Synthetic car ID, spawn, sweep, stale data, interruption, curve rejection and storage scenarios passed. |
 | User interface | Off-screen WinForms audit passed 24 combinations per language. Tooltips covered 55 controls per theme and language. Work-area simulations passed at 100%, 125% and 150% equivalents. |
@@ -13,7 +13,7 @@ Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test out
 
 In a separate RC2 stress test, a simulated 350 ms block inside the device write left the last accepted command active until the call returned. The worker still serializes writes. A delayed telemetry test exercises a different path. Real driver behaviour under a blocked write remains unverified.
 
-## Manual checks still required for a final release
+## Outstanding manual checks
 
 - [ ] Start the extracted ZIP on a clean Windows x64 machine without vJoy or a pad. Confirm first-run guidance, local monitor mode and retry after driver installation.
 - [ ] Verify actual Windows display scaling at 100%, 125% and 150%, including a smaller desktop and mixed-DPI screen changes.

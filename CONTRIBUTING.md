@@ -2,7 +2,7 @@
 
 Use a separate checkout and run `.\Build.ps1 -Test -Package` on Windows x64. Include a focused test and a short explanation of the input and expected result. For UI changes, check both themes and languages. Use synthetic data in screenshots.
 
-The Beta 1 steering baseline is intentionally pinned. Do not update its hashes to silence a failing test. Keep runtime settings, game logs, personal car links and telemetry out of commits. Use the issue template to report problems.
+The AGA Plus 1.3.0 steering baseline is intentionally pinned. Do not update its hashes to silence a failing test. Keep runtime settings, game logs, personal car links and telemetry out of commits. Use the issue template to report problems.
 
 
 ## Rebuild README artwork

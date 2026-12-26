@@ -1,8 +1,8 @@
-﻿# AGA Plus for Assetto Corsa EVO / v1.3.0-beta.1
+﻿# AGA Plus for Assetto Corsa EVO / v1.3.0
 
-This first public beta brings telemetry-assisted steering to XInput gamepads on Windows x64. Start in Default for grip driving or switch on Drift to capture a settled slide angle.
+AGA Plus 1.3.0 brings telemetry-assisted steering to XInput gamepads on Windows x64. Start in Default for grip driving or switch on Drift to capture a settled slide angle.
 
-Download **AGA-Plus-v1.3.0-beta.1-Portable.zip** from Assets. Exit older copies from the tray and extract the ZIP into a writable folder.
+Download **AGA-Plus-v1.3.0-Portable.zip** from Assets. Exit older copies from the tray and extract the ZIP into a writable folder.
 
 ## 1st Setup Guide
 
