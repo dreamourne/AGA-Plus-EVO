@@ -4,20 +4,30 @@
 
 AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa EVO**. It uses live car data to limit steering at speed and help you countersteer. When you want to hold a slide, switch on Drift and ease off the stick. You still control the pedals and gears.
 
-**Get the beta** — Open **Releases → v1.3.0-beta.1 → Assets** and choose `AGA-Plus-v1.3.0-beta.1-Portable.zip`. The two *Source code* archives require a build. Install [vJoy x64](https://github.com/BrunnerInnovation/vJoy/releases) separately.
+**Get the beta** — Open **Releases → v1.3.0-beta.1 → Assets** and choose `AGA-Plus-v1.3.0-beta.1-Portable.zip`. The two *Source code* archives require a build.
 
-[Setup guide](docs/INSTALL.md) · [Driving modes](#default-vs-drift) · [Calibration](#automatic-calibration) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Changes](CHANGELOG.md)
+[Setup guide](docs/INSTALL.md) / [Driving modes](#default-vs-drift) / [Calibration](#automatic-calibration) / [Troubleshooting](docs/TROUBLESHOOTING.md) / [Changes](CHANGELOG.md)
+
+## 1st Setup Guide
+
+1. **Install [vJoy x64](https://github.com/BrunnerInnovation/vJoy/releases) and start AGA Plus.** vJoy creates a virtual controller. AGA Plus sends steering through its X axis, which you’ll assign under **Wheel** in EVO. Enable X in **Configure vJoy**, connect your gamepad and run **AGAPlus.exe** from the extracted folder. Keep it running.
+
+2. **Gamepad → Steering → X**  
+   Open EVO’s control settings from the main menu. Under **Gamepad**, click the **X** next to **L Stick** to remove its steering binding. Leave throttle, brake and buttons on the gamepad.
+
+3. **Wheel → Steering → Move the left stick**  
+   Open **Wheel**, click the steering binding and move the left stick left or right. Check that EVO selected **vJoy X**. Centre the stick and check both directions while parked.
+
+4. **Enable Auto Calibration → Drive**  
+   Each car has its own steering lock. In AGA Plus, enable **Settings → Auto Calibration** once. Select a car and press **Drive**. When you spawn, stay parked with EVO in focus and **leave the controls untouched for about 5 seconds**. Wait for the wheel to turn fully right and return to centre. AGA Plus saves the result for that car.
+
+**If EVO picks L Stick again**, clear that binding. With EVO’s control settings open, choose **AGA Plus → EVO → Bind steering axis**. Confirm, then click **Wheel → Steering** within eight seconds without touching the stick. AGA Plus sends a one-second pulse for EVO to detect.
+
+**To cancel calibration, press the brake.**
 
 ![Default in Motorsport with the virtual wheel and steering traces](docs/screenshots/race.png)
 
-*Motorsport theme · Sample telemetry. White shows the stick, yellow shows the output sent to EVO.*
-
-## First drive
-
-1. Exit older copies from the tray. Extract the entire ZIP into a writable folder and connect an XInput pad. For a PlayStation pad, see [controller setup](docs/INSTALL.md#controllers).
-2. In **Configure vJoy**, enable X on a free device. Run **AGAPlus.exe** and check the same device ID and gamepad slot. Leave **Auto Calibration** off for now.
-3. Open EVO’s control settings from the main menu. Remove the physical stick’s steering binding. In AGA Plus choose **EVO → Bind steering axis**, confirm, then activate steering assignment in the game within eight seconds. Expect a one-second movement to full right.
-4. While parked, check centre, left and right. Only **vJoy X** should steer. Keep throttle, brake and buttons on the pad. Start in Default.
+*Motorsport theme / Sample telemetry. White shows the stick, yellow shows the output sent to EVO.*
 
 ## Default vs Drift
 
@@ -30,7 +40,7 @@ AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa E
 
 ![Drift in Teal with matching current and held slide angles](docs/screenshots/drift.png)
 
-*Teal theme · Simulated slide. Both angles read 27° with the stick centred. A deliberate steering override releases the target.*
+*Teal theme / Simulated slide. Both angles read 27° with the stick centred. A deliberate steering override releases the target.*
 
 Tune **Angle hold** for support, **Transition speed** for direction changes and **Spin protection** for large slides. The **Drift preset** only changes steering values. The **Drift switch** enables the mode.
 
@@ -40,7 +50,7 @@ Tune **Angle hold** for support, **Transition speed** for direction changes and 
 
 *Simulation using the beta calibration code. The car reaches 32° before the virtual axis reaches 100%. AGA Plus saves a 72.3% range for this example car.*
 
-After checking the binding, enable **Settings → Auto Calibration**. Enter **Drive** with EVO focused. Stay parked, centre the stick and release the pedals for about six seconds. **The virtual wheel turns fully right, then returns to centre. Press the brake to cancel.** EVO still receives throttle and buttons. Movement or losing the live session interrupts measurement.
+After checking the binding, enable **Settings → Auto Calibration**. Enter **Drive** with EVO focused. Stay parked, centre the stick and release the pedals for about five seconds. **The virtual wheel turns fully right, then returns to centre. Press the brake to cancel.** EVO still receives throttle and buttons. Movement or losing the live session interrupts measurement.
 
 A new automatic measurement can start in the first 20 seconds after a supported Drive entry. Changing cars in the garage or resuming from pause does not start one. If needed, park and use **EVO → Recheck range** or **Retry auto calibration**, then refocus EVO. [How lock and range work](docs/CALIBRATION.md)
 
@@ -73,4 +83,4 @@ On an interactive Windows x64 desktop with PowerShell and the .NET Framework 4.x
 
 Find the portable ZIP and `SHA256SUMS.txt` in `dist`. The tests use simulated devices. [Contributing](CONTRIBUTING.md)
 
-Independent community project based on **Advanced Gamepad Assist 1.5.5** by Adam D. · [MIT](LICENSE.txt) · [Credits](docs/NOTICES.md)
+Independent community project based on **Advanced Gamepad Assist 1.5.5** by Adam D. / [MIT](LICENSE.txt) / [Credits](docs/NOTICES.md)

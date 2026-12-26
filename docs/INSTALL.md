@@ -19,6 +19,8 @@ If one pad appears twice, disable overlapping mappings. Check steering, brake an
 
 Use [vJoy releases](https://github.com/BrunnerInnovation/vJoy/releases). The development PC had vJoy 2.2.2.0. Use Configure vJoy to enable X for a free device ID. Check the same number in AGA Plus and bind its X axis to steering in EVO. Keep one steering binding. Check centre and direction before enabling automatic motion.
 
-**Bind steering axis** is for the controls menu. Open EVO control settings from the main menu, then confirm in AGA Plus and put EVO in axis capture within eight seconds. A one-second full-axis command follows. Esc in AGA Plus cancels. If the button is unavailable check gamepad, assistance, vJoy and telemetry in Diagnostics.
+In **Gamepad → Steering**, click **X** beside **L Stick**. Click the **Wheel → Steering** binding, then move the left stick left or right. Confirm that EVO selected **vJoy X**.
+
+If EVO selected the physical stick, clear that assignment and use **Bind steering axis**. Open EVO control settings from the main menu, then confirm in AGA Plus and put EVO in axis capture within eight seconds. A one-second full-axis command follows. Esc in AGA Plus cancels. If the button is unavailable check gamepad, assistance, vJoy and telemetry in Diagnostics.
 
 [Calibration](CALIBRATION.md) · [Troubleshooting](TROUBLESHOOTING.md)
