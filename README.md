@@ -8,13 +8,45 @@
 
 <p align="center"><a href="https://www.youtube.com/watch?v=9uv4o8JHpyQ"><strong>Watch AGA Plus in action on YouTube</strong></a></p>
 
-<p align="center"><strong>v1.3.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
+<p align="center"><strong>v1.4.0</strong> &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; XInput + vJoy &nbsp; / &nbsp; <a href="README-RU.md">Русский</a></p>
 
 AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa EVO**. It uses live car data to limit steering at speed and help you countersteer. When you want to hold a slide, switch on Drift and ease off the stick. You still control the pedals and gears.
 
-**[Download AGA Plus v1.3.0 for Windows x64](https://github.com/dreamourne/AGA-Plus-EVO/releases/download/v1.3.0/AGA-Plus-v1.3.0-Portable.zip)** / [Release notes](https://github.com/dreamourne/AGA-Plus-EVO/releases/tag/v1.3.0). The two *Source code* archives require a build.
+**[Download AGA Plus v1.4.0 for Windows x64](https://github.com/dreamourne/AGA-Plus-EVO/releases/download/v1.4.0/AGA-Plus-v1.4.0-Portable.zip)** / [Release notes](https://github.com/dreamourne/AGA-Plus-EVO/releases/tag/v1.4.0). The two *Source code* archives require a build.
 
 [Setup guide](docs/INSTALL.md) / [Driving modes](#default-vs-drift) / [Calibration](#automatic-calibration) / [Troubleshooting](docs/TROUBLESHOOTING.md) / [Changes](CHANGELOG.md)
+
+## Upgrading from v1.3.0
+
+1. Exit AGA Plus from the system tray and make a copy of your current folder.
+2. Extract the new ZIP into a **separate folder**.
+3. Copy **only AGAPlus.exe** into your original folder, replacing the old EXE. Launch it from there. This keeps your settings, custom presets, car links and calibration files in place.
+
+If you already set up steering in EVO, keep your bindings. To go back to v1.3.0, close AGA Plus and restore the folder you backed up.
+
+## What changed in v1.4.0
+
+**Steering input.** With a connected pad, vJoy and live telemetry, the input loop now waits 1 ms between passes instead of the previous 5 ms target. This reduces the wait for the next stick reading. Actual timing depends on Windows and your hardware. Default, Drift and the calibration algorithms are unchanged.
+
+**Vibration.** Use the sliders icon beside Vibration to adjust six effects and two trigger levels. Short bumps replace the continuous road buzz. New profiles start at 100% master strength. Upgrading keeps your saved level.
+
+| What you feel | What it tells you |
+| --- | --- |
+| Left grip | Wheelspin or a sliding rear axle |
+| Right grip | Front tyres losing grip, braking slip or ABS |
+| LT, 80% by default | Brake lock and ABS pulses |
+| RT, 60% by default | Wheelspin and traction control when EVO reports it |
+
+> **Experimental trigger vibration**  
+> LT and RT may work in **EVO → Diagnostics → Test LT / RT** but stay silent while driving, even on an Xbox Series X|S controller. Test while parked with one controller connected. The test runs at 80% even when muted. Set both trigger sliders to 0% to keep only the normal grip motors.
+
+![Vibration settings in v1.4.0](docs/screenshots/effects.png)
+
+**Updates are optional.** At startup AGA Plus checks GitHub for stable releases. Choose **Update** to download, **Later** to wait until next launch, or **Skip this version**. In Settings you can turn off startup checks, review a skipped release or cancel installation before exiting.
+
+After verifying the ZIP against GitHub’s SHA-256 digest, AGA Plus backs up your profile in `Backup-update-*.zip` and replaces the app on exit. Keep this archive private. To roll back a later update, disable update checks, exit and restore `AGAPlus.previous.exe` as `AGAPlus.exe`.
+
+**PlayStation controllers.** DualShock 4 and DualSense still require a mapper that exposes one XInput controller to AGA Plus. See **EVO → Diagnostics → Pad help**. Native PlayStation input and adaptive triggers are unsupported.
 
 ## 1st Setup Guide
 

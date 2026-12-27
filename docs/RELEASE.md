@@ -1,33 +1,36 @@
-﻿# AGA Plus for Assetto Corsa EVO / v1.3.0
+# AGA Plus v1.4.0 for Assetto Corsa EVO
 
-AGA Plus 1.3.0 brings telemetry-assisted steering to XInput gamepads on Windows x64. Start in Default for grip driving or switch on Drift to capture a settled slide angle.
+Download **AGA-Plus-v1.4.0-Portable.zip** for Windows x64. New users can follow the [first setup guide](https://github.com/dreamourne/AGA-Plus-EVO/blob/v1.4.0/README.md#1st-setup-guide). The source archives require a build.
 
-Download **AGA-Plus-v1.3.0-Portable.zip** from Assets. Exit older copies from the tray and extract the ZIP into a writable folder.
+## Upgrading from v1.3.0
 
-## 1st Setup Guide
+1. Exit AGA Plus from the system tray and make a copy of your current folder.
+2. Extract the new ZIP into a **separate folder**.
+3. Copy **only AGAPlus.exe** into your original folder, replacing the old EXE. Launch it from there. This keeps your settings, custom presets, car links and calibration files in place.
 
-1. **Install [vJoy x64](https://github.com/BrunnerInnovation/vJoy/releases) and start AGA Plus.** vJoy creates a virtual controller. AGA Plus sends steering through its X axis, which you’ll assign under **Wheel** in EVO. Enable X in **Configure vJoy**, connect your gamepad and run **AGAPlus.exe** from the extracted folder. Keep it running.
+If you already set up steering in EVO, keep your bindings. To go back to v1.3.0, close AGA Plus and restore the folder you backed up.
 
-2. **Gamepad → Steering → X**  
-   Open EVO’s control settings from the main menu. Under **Gamepad**, click the **X** next to **L Stick** to remove its steering binding. Leave throttle, brake and buttons on the gamepad.
+## What changed in v1.4.0
 
-3. **Wheel → Steering → Move the left stick**  
-   Open **Wheel**, click the steering binding and move the left stick left or right. Check that EVO selected **vJoy X**. Centre the stick and check both directions while parked.
+**Steering input.** With a connected pad, vJoy and live telemetry, the input loop now waits 1 ms between passes instead of the previous 5 ms target. This reduces the wait for the next stick reading. Actual timing depends on Windows and your hardware. Default, Drift and the calibration algorithms are unchanged.
 
-4. **Enable Auto Calibration → Drive**  
-   Each car has its own steering lock. In AGA Plus, enable **Settings → Auto Calibration** once. Select a car and press **Drive**. When you spawn, stay parked with EVO in focus and **leave the controls untouched for about 5 seconds**. Wait for the wheel to turn fully right and return to centre. AGA Plus saves the result for that car.
+**Vibration.** Use the sliders icon beside Vibration to adjust six effects and two trigger levels. Short bumps replace the continuous road buzz. New profiles start at 100% master strength. Upgrading keeps your saved level.
 
-**If EVO picks L Stick again**, clear that binding. With EVO’s control settings open, choose **AGA Plus → EVO → Bind steering axis**. Confirm, then click **Wheel → Steering** within eight seconds without touching the stick. AGA Plus sends a one-second pulse for EVO to detect.
+| What you feel | What it tells you |
+| --- | --- |
+| Left grip | Wheelspin or a sliding rear axle |
+| Right grip | Front tyres losing grip, braking slip or ABS |
+| LT, 80% by default | Brake lock and ABS pulses |
+| RT, 60% by default | Wheelspin and traction control when EVO reports it |
 
-**To cancel calibration, press the brake.**
+> **Experimental trigger vibration**  
+> LT and RT may work in **EVO → Diagnostics → Test LT / RT** but stay silent while driving, even on an Xbox Series X|S controller. Test while parked with one controller connected. The test runs at 80% even when muted. Set both trigger sliders to 0% to keep only the normal grip motors.
 
-## What to try
+**Updates are optional.** At startup AGA Plus checks GitHub for stable releases. Choose **Update** to download, **Later** to wait until next launch, or **Skip this version**. In Settings you can turn off startup checks, review a skipped release or cancel installation before exiting.
 
-Compare Default and Drift on the same car. Use the Drift switch to enable angle support, even with the Drift preset selected.
+After verifying the ZIP against GitHub’s SHA-256 digest, AGA Plus backs up your profile in `Backup-update-*.zip` and replaces the app on exit. Keep this archive private. To roll back a later update, disable update checks, exit and restore `AGAPlus.previous.exe` as `AGAPlus.exe`.
 
-Save a car-specific setup or try the six bundled presets. Switch between Teal and Motorsport using the palette.
-
-Test the continuous calibration sweep on a stationary car. The virtual wheel turns fully right and returns to centre. **Press the brake to cancel.** EVO still receives throttle directly.
+**PlayStation controllers.** DualShock 4 and DualSense still require a mapper that exposes one XInput controller to AGA Plus. See **EVO → Diagnostics → Pad help**. Native PlayStation input and adaptive triggers are unsupported.
 
 ## Known limits
 

@@ -19,3 +19,9 @@ Settings → Reset preferences creates a Backup folder, restores five settings f
 ## Reporting
 
 Use EVO → Diagnostics → Preview report. Review car identifiers and error details before sharing. The timing figures cover application processing and exclude hardware, display and game latency. For Drift there is a local CSV export of up to 30 seconds. Include Windows, game and driver versions, pad model, mapping method and exact steps. No need to post a full game log.
+
+## Updating
+
+If Settings shows an update failure, check the connection and folder permissions, then retry. Keep the EXE named AGAPlus.exe. Exit through the tray for installation. On an install error, check Update-error.txt. Before sharing a report, remove personal details. Do not upload Backup-update archives.
+
+For older versions without the updater, exit the program and copy only AGAPlus.exe from the new ZIP into your original folder after making a backup. Do not overwrite presets. To roll back, disable updates first and restore AGAPlus.previous.exe under the original name while the app is closed.

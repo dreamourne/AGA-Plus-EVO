@@ -4,12 +4,20 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Reflection;
-[assembly:AssemblyVersion("1.3.0.0")]
-[assembly:AssemblyFileVersion("1.3.0.0")]
-[assembly:AssemblyInformationalVersion("1.3.0")]
+[assembly:AssemblyVersion("1.4.0.0")]
+[assembly:AssemblyFileVersion("1.4.0.0")]
+#if UPDATE_TEST
+[assembly:AssemblyInformationalVersion("1.4.0-test.1")]
+#else
+[assembly:AssemblyInformationalVersion("1.4.0")]
+#endif
 [assembly:AssemblyProduct("AGA Plus")]
 partial class AGA {
- const string Build="AGA Plus 1.3.0";
+#if UPDATE_TEST
+ const string Build="AGA Plus 1.4.0 Test";
+#else
+ const string Build="AGA Plus 1.4.0";
+#endif
  partial class Feed {
   public double Age(double t){return first?-1:(t-changed)*1000;}
   public Feed Snapshot(){var f=(Feed)MemberwiseClone();f.file=null;f.view=null;return f;}
@@ -46,7 +54,7 @@ partial class AGA {
  class Devices {
 
   public virtual bool Pad(int port,out State state){return XInputGetState((uint)port,out state)==0;}
-  public virtual bool Telemetry(Feed f,double now){return f.Read(now);}
+  public virtual bool Telemetry(Feed f,double now){bool live=f.Read(now);if(live)f.ReadEffects();return live;}
   public static string CheckDevice(uint port){
    string error=Hardware.Driver();
    if(error!=null)return error;
@@ -190,7 +198,7 @@ partial class AGA {
      double now=clock.Elapsed.TotalSeconds;
      try{Tick(config,now);}
      catch(Exception e){Fail(e.GetType().Name,now);latest=new Reading{time=now,slot=slot,status=status,problem=problem,errors=errors,age=-1,feed=new Feed(),slide=new Slide(),adapt=new Adapt()};quit.WaitOne(200);}
-     quit.WaitOne(Math.Max(1,5-(int)((clock.Elapsed.TotalSeconds-now)*1000)));
+     quit.WaitOne(wasPad&&output&&latest!=null&&latest.online&&config.action==0?1:Math.Max(1,5-(int)((clock.Elapsed.TotalSeconds-now)*1000)));
     }
    }finally{Drop();feed.Dispose();}
   }

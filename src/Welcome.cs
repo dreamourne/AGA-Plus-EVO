@@ -79,7 +79,7 @@ partial class AGA {
     if(issue==null&&port.Items.Count==0)issue=Devices.CheckDevice(id);
     bool game=false;
     if(preview==null)foreach(var process in Process.GetProcessesByName("AssettoCorsaEVO"))using(process){game=true;}
-    detail.Text="XInput   /   "+(input==""?T("No pad. Use an XInput controller.","Нет геймпада. Нужен XInput."):T("Slots","Слоты")+input)+
+    detail.Text="XInput   /   "+(input==""?T("No pad. PS4 / PS5 need an XInput mapper.","Нет геймпада. PS4 / PS5 нужен эмулятор XInput."):T("Slots","Слоты")+input)+
        "\n\nvJoy   /   "+(issue==null?T("X axis available","Ось X доступна"):L(issue))+
        "\nEVO   /   "+(game?T("Running","Запущена"):T("Not running. You can start it later.","Можно запустить позже."));
     help.Text=L(Hardware.Advice(issue))+"\n"+T("Check steering in EVO before enabling automatic calibration.","Проверьте руль в EVO перед включением автокалибровки.");

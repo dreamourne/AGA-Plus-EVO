@@ -4,6 +4,10 @@
 
 ![First launch example with no pad or driver](screenshots/welcome.png)
 
+## Upgrading from v1.3.0
+
+Close AGA Plus from the tray. Back up its folder and extract the new ZIP separately. Replace only **AGAPlus.exe** in your existing folder and launch it there. Your custom presets, car profiles and steering measurements stay in place.
+
 ## Controllers
 
 | Controller | Setup |

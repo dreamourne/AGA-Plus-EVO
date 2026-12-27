@@ -20,6 +20,9 @@ partial class AGA {
  }
  static bool IsConfig(string file,string[] lines){
   if(file=="Hints.ini"||file=="Theme.ini")return lines.Length==1&&(file=="Hints.ini"?(lines[0]=="EN"||lines[0]=="RU"):(lines[0]=="Teal"||lines[0]=="Motorsport"));
+  if(file=="Vibration.ini"||file=="Triggers.ini"){
+   int n;return lines.Length==(file=="Triggers.ini"?2:6)&&lines.All(x=>int.TryParse(x,out n)&&n>=0&&n<=100);
+  }
   if(file=="Plus.ini"){
    if(lines.Length<7||lines.Length>9)return false;
    for(int i=0;i<lines.Length;i++){
@@ -44,7 +47,9 @@ partial class AGA {
  }
  static readonly Dictionary<string,string> Defaults=new Dictionary<string,string>{
    {"AGA.ini","Rate=0.4 RateIncrease=0.1 TargetSlip=1 Counter=0.5 DynamicLimit=0.4 Response=0.35 MaxSelfDeg=90 Damping=0.5 DeadZone=0.08 SlipDeg=7 LockDeg=32 Wheelbase=2.6 SideSign=1 YawSign=1 Pad=-1 VJoy=1"},
-   {"Plus.ini","True True True False 0 100 False False True"},
+   {"Triggers.ini","80 60"},
+   {"Vibration.ini","100 100 100 40 0 30"},
+   {"Plus.ini","True True True True 100 100 False False True"},
    {"AngleHold.ini","AngleHold=100 TransitionSpeed=50 SpinProtection=40"},
    {"Theme.ini","Teal"},{"Hints.ini","EN"}};
  static void ResetPreferences(){

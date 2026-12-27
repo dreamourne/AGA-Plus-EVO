@@ -25,3 +25,10 @@ Welcome.rc2
 !/presets/Loose.ini
 !/presets/Drift.ini
 !/presets/Author's Preference.ini
+
+Updates.off
+Update-error.txt
+Update-installed.txt
+AGAPlus.next
+VERSION.txt
+Update-skip.txt

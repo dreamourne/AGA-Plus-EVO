@@ -47,7 +47,7 @@ partial class AGA {
      f.StartPosition=FormStartPosition.Manual;f.Location=new Point(-5000,-5000);f.ShowInTaskbar=false;f.Show();Application.DoEvents();f.TickLoop(null,EventArgs.Empty);if(args.Length>2)f.Demo(args[2]);Application.DoEvents();using(Bitmap b=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(b,new Rectangle(0,0,f.Width,f.Height));b.Save(args[1]);}return 0;
     }
     timeBeginPeriod(1);
-    try{f.StartDevices();Application.Run(f);}finally{timeEndPeriod(1);} }finally{f.DisposePlus();}
+    try{f.StartDevices();f.StartUpdates();Application.Run(f);}finally{timeEndPeriod(1);} }finally{f.DisposePlus();}
    }
    return 0;
   }catch(Exception ex){Console.Error.WriteLine(ex.Message);if(args.Length==0)MessageBox.Show(ex.Message);return 1;}
@@ -261,9 +261,9 @@ partial class AGA {
   }
   public void StartDevices(){
    observer=new SceneWatcher(watch);observer.Start();
-   pump=new Pump(new Devices(),watch,CaptureTuning(watch.Elapsed.TotalSeconds));pump.Start();
+   pump=new Pump(new Devices(),watch,CaptureTuning(watch.Elapsed.TotalSeconds));pump.Start();feedback.Start(pump,observer,watch);
   }
-  void StopDevices(){ if(observer!=null)observer.Stop();
+  void StopDevices(){ feedback.Stop();if(observer!=null)observer.Stop();
 
    if(pump!=null){pump.Dispose();pump=null;}
   }

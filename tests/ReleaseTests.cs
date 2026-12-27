@@ -20,6 +20,9 @@ partial class AGA {
   Directory.CreateDirectory(root);
   Expect(PrepareFolder()==null,"writable folder");Expect(recovery==""&&pad==-1&&id==1,"clean start, Unicode path");
   Expect(File.ReadAllLines(root+"Plus.ini")[7]=="False"&&File.ReadAllLines(root+"Plus.ini")[8]=="True","auto motion opt-in, correction enabled");
+  Expect(File.ReadAllLines(root+"Plus.ini")[4]=="100"&&File.ReadAllLines(root+"Vibration.ini")[4]=="0","new vibration defaults");
+  AtomicText(root+"Vibration.ini","bogus");ValidateSettings();
+  Expect(File.ReadAllLines(root+"Vibration.ini").Length==6,"repair damaged vibration settings");
   AtomicText(root+"Theme.ini","Motorsport");
   Directory.CreateDirectory(root+"SteeringLocks");
   AtomicText(root+@"SteeringLocks\test.txt","36");
@@ -110,6 +113,7 @@ partial class AGA {
    Expect(!active&&bind<0,"unknown scene cancels binding");
   }
   public void Persistence(){
+   Expect(gains[6]==74&&gains[7]==39,"trigger settings after restart");
    Expect(!english&&power.Value==57&&rumble.Checked&&!traction.Checked&&rangeSwitch.Checked&&!autoCal.Checked,"language, vibration and preferences after restart");
    DisposePlus();
   }
@@ -129,6 +133,8 @@ partial class AGA {
     Expect(quick.Text==key&&names.Text==key&&Current==Drive.Default,"apply "+key);
    }
    power.Value=75;Expect(rumble.Checked,"vibration on");power.Value=0;Expect(!rumble.Checked,"vibration off");
+   power.Value=100;
+   Expect(mixer.Left>power.Right && mixer.Parent==side,"main vibration shortcut");
    Expect(rangeSwitch.Checked&&autoGeo.Checked&&traction.Checked&&!autoCal.Checked,"advanced defaults");
    Choose(2);
    Expect(!quickCalibration.Enabled,"EVO button blocked offline");
@@ -156,6 +162,49 @@ partial class AGA {
     Screenshot(preferences,en?"settings":"settings-ru");
     more.PerformClick();Expect(expanded&&rangeSwitch.Visible&&traction.Visible&&autoGeo.Visible,"advanced opens");
     Screenshot(preferences,en?"advanced":"advanced-ru");
+    updateTag="v1.4.1";
+    int requests=0;
+    foreach(int target in new[]{-2,-1,206,24,329}){
+     using(var offer=UpdateDialog(updateTag)){
+      offer.StartPosition=FormStartPosition.Manual;offer.Location=new Point(-5000,-5000);
+      offer.Shown+=delegate{offer.BeginInvoke(new Action(delegate{
+       if(target==-2){offer.CancelButton.PerformClick();return;}
+       if(target<0){Screenshot(offer,en?"update":"update-ru");offer.Close();return;}
+       foreach(Control c in offer.Controls)if(c is Button&&c.Left==target){((Button)c).PerformClick();return;}
+       offer.Close();
+      }));};
+      var result=offer.ShowDialog(preferences);
+      DecideUpdate(result,delegate{requests++;});
+      Expect(requests==(target==329?1:0),"download consent "+target);
+      if(target==24)Expect(IsSkipped(updateTag)&&!IsSkipped("v1.4.2"),"skip one version only");
+     }
+    }
+    updateState=3;updateHash="test";UpdateCaption();
+    File.WriteAllText(root+Updates.Stage,"test");
+    updateCheck.PerformClick();
+    Expect(updateState==5&&updateHash==null&&!File.Exists(root+Updates.Stage),"cancel pending installation");
+    updateState=0;updateTag=null;UpdateCaption();
+    using(var guide=PadGuide()){
+     guide.StartPosition=FormStartPosition.Manual;guide.Location=new Point(-5000,-5000);guide.Show();
+     Screenshot(guide,en?"pad":"pad-ru");
+    }
+    using(var effects=EffectDialog()){
+     effects.StartPosition=FormStartPosition.Manual;effects.Location=new Point(-5000,-5000);effects.Show();
+     foreach(Control c in effects.Controls)if(c is Level)((Level)c).Value=13;
+     foreach(Control c in effects.Controls)if(c is Button&&c.Left==24)((Button)c).PerformClick();
+     foreach(Control c in effects.Controls)if(c is Level&&c.Top>=455){
+      Expect(((Level)c).Value==(c.Top==455?80:60),"trigger default "+c.Top);
+     }
+     Screenshot(effects,en?"effects":"effects-ru");
+     foreach(Control c in effects.Controls)if(c is Level){
+      if(c.Top==133)((Level)c).Value=83;
+      if(c.Top==455)((Level)c).Value=74;
+      if(c.Top==498)((Level)c).Value=39;
+     }
+     foreach(Control c in effects.Controls)if(c is Button&&c.Left==340){((Button)c).PerformClick();break;}
+     Expect(gains[6]==74&&gains[7]==39&&File.ReadAllLines(root+"Triggers.ini")[1]=="39"&&File.ReadAllLines(root+"Vibration.ini").Length==6,"save trigger gains without changing six-line RC1 format");
+     Expect(power.Value==100&&gains[3]==40&&gains[4]==0&&gains[5]==30&&gains[0]==83&&File.ReadAllLines(root+"Vibration.ini")[0]=="83","effect save");
+    }
     preferences.Close();Expect(!preferences.IsDisposed&&!preferences.Visible,"settings reusable");
    }
    HelpCheck();

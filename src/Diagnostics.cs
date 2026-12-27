@@ -33,6 +33,10 @@ partial class AGA {
    var b=new StringBuilder();
    b.AppendLine(Build+"   /   Windows x64");
    b.AppendLine("vJoy = "+Hardware.versions);
+   b.AppendLine(feedback.OutputStats);
+   b.AppendLine("Requested motors L/R = "+feedback.lowCommand+"% / "+feedback.highCommand+"%");
+   b.AppendLine("Requested LT/RT = "+feedback.ltCommand+"% / "+feedback.rtCommand+"% (WGI status "+feedback.TriggerStatus+")");
+   b.AppendLine("Vibration master = "+power.Value+"% / Grip, ABS, kerb, shift, engine, road, LT, RT = "+string.Join(", ",gains));
    b.AppendLine("Mode = "+(enable.Checked?Current.ToString():"Direct"));
    b.AppendLine("Auto Calibration = "+autoCal.Checked);
    b.AppendLine("Car key = "+calibration.key);
@@ -64,6 +68,23 @@ partial class AGA {
     DiagnosticButton(f,"Cancel",294,409,271,f.Close);f.ShowDialog(diagnostics);
    }
   }
+  Form PadGuide(){
+   var f=Dialog(530,378);
+   f.Text=T("Gamepad setup","Настройка геймпада");
+   Line(f,16,30,true).Text=T("Xbox / DualShock 4 / DualSense","Xbox / DualShock 4 / DualSense");
+   Line(f,56,80,false).Text=T(
+    "Xbox pads use XInput directly. For PS4 or PS5, use one mapper that exposes a virtual Xbox controller to AGA Plus. Native PlayStation input is not supported.",
+    "Xbox работает через XInput. Для PS4 или PS5 нужен один эмулятор, который показывает AGA Plus виртуальный геймпад Xbox. Прямого подключения PlayStation пока нет.");
+   Line(f,142,83,false).Text=T(
+    "1. Park the car. Select the XInput slot in Diagnostics and apply devices. Move the left stick and check the Stick graph. vJoy is the steering output, separate from the pad.",
+    "1. Остановитесь. В диагностике выберите слот XInput и примените настройки. Отклоните левый стик и проверьте график. vJoy нужен отдельно для вывода руля.");
+   Line(f,228,85,false).Text=T(
+    "2. Test vibration while parked. Expect left, right, then both. The test runs at 80% even if muted. For PlayStation, rumble depends on the mapper and connection. Adaptive triggers are not supported.",
+    "2. На месте включите тест вибрации. Слева, справа, затем оба мотора на 80% даже при нулевой силе. На PS отдача зависит от эмулятора и подключения. Адаптивные курки не поддерживаются.");
+   ActionButton(f,24,322,481,f.Close).Text=T("Close","Закрыть");
+   return f;
+  }
+  void PadHelp(){using(var guide=PadGuide())guide.ShowDialog(diagnostics);}
   void OpenDiagnostics(){
    if(diagnostics!=null&&!diagnostics.IsDisposed){diagnostics.Activate();return;}
    Form f=diagnostics=new Form{Text=Build+"   /   "+L("Diagnostics"),Icon=Icon,BackColor=ink,ForeColor=Color.White,Font=new Font("Segoe UI",14,FontStyle.Regular,GraphicsUnit.Pixel),
@@ -93,9 +114,9 @@ partial class AGA {
     Hardware.Scan();RefreshSlots();
    });
    DiagnosticButton(f,T("Get vJoy","Скачать vJoy"),187,564,158,delegate{OpenPage(DriverPage);});
-   DiagnosticButton(f,T("Pad help","Геймпад"),354,564,174,AboutBox);
-   RefreshSlots();
-   f.ClientSize=new Size(Math.Min(548,Screen.FromControl(this).WorkingArea.Width-25),Math.Min(606,Screen.FromControl(this).WorkingArea.Height-55));
+   DiagnosticButton(f,T("Pad help","Геймпад"),354,564,174,PadHelp);
+   AddMotorTest(f);RefreshSlots();
+   f.ClientSize=new Size(Math.Min(548,Screen.FromControl(this).WorkingArea.Width-25),Math.Min(659,Screen.FromControl(this).WorkingArea.Height-55));
    redraw=0;DiagnosticsTick(pump==null?null:pump.latest,watch.Elapsed.TotalSeconds);f.Show(this);
   }
   void RefreshSlots(){
@@ -129,7 +150,8 @@ partial class AGA {
   void DiagnosticsTick(Reading r,double t){
    if(diagnostics==null||diagnostics.IsDisposed||t<redraw)return;
    axisHelp.Text=(r==null?T("Waiting for device status","Ожидание состояния устройств"):L(Hardware.Advice(r.status)))+"\n"+(r!=null&&r.status=="Driver mismatch"?Hardware.versions:T("Find axes marks usable IDs with OK. Park before changing.","Поиск отметит оси меткой OK. Меняйте только на стоянке."));
-   redraw=t+.25;string[] text=Metrics(r,t);
+   UpdateTest(r,t);
+   redraw=t+.15;string[] text=Metrics(r,t);
    for(int i=0;i<text.Length;i++)readouts[i].Text="  "+(i==3?text[i]:L(text[i]));
   }
  }

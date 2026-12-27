@@ -133,11 +133,17 @@ partial class AGA {
   using(var signal=new System.Threading.EventWaitHandle(false,System.Threading.EventResetMode.AutoReset,@"Local\AGAPlusAlpha130Show",out first)){
    if(!first){signal.Set();return 0;}
    raiseWindow=signal;
-   try{return Window(args);}finally{raiseWindow=null;}
+   try{
+    using(var gate=Updates.LockFolder(10000)){
+     if(gate==null)return 2;
+     return Window(args);
+    }
+   }finally{raiseWindow=null;}
   }
  }
  [STAThread]
  static int Main(string[] args){
+  if(args.Length==4&&args[0]=="apply-release")return Updates.Apply(args);
   if(args.Length==0)return SingleWindow(args);
   if(args.Length>0 && args[0]=="verify")return VerifyPlus();
   if(args.Length>0 && args[0]=="watch")return Watch();

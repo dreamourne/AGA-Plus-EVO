@@ -30,7 +30,7 @@ partial class AGA {
   TextRenderer.DrawText(g,L(s),font,r,c,align|TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis|TextFormatFlags.NoPrefix);
  }
  class SoftButton:Button{
-  public int tab=-1;public bool active,swatch,primary,gear;
+  public int tab=-1;public bool active,swatch,primary,gear,mixer;
   bool hover;
   public SoftButton(){DoubleBuffered=true;UseVisualStyleBackColor=false;}
   protected override void OnMouseEnter(EventArgs e){base.OnMouseEnter(e);hover=true;Invalidate();}
@@ -44,7 +44,15 @@ partial class AGA {
     if(active)using(var b=new SolidBrush(hot))g.FillRectangle(b,0,Height-3,Width,3);
     if(race&&active)fg=hot;
    }else Box(g,new Rectangle(0,0,Width-1,Height-1),yellow?hot:hover?Hex(race?0x454643:0x405563):Hex(race?0x232528:0x303b46),yellow?hot:edge,race?2:9);
-   if(gear){
+   if(mixer){
+    g.SmoothingMode=SmoothingMode.AntiAlias;
+    using(var pen=new Pen(hot,1.6f))using(var fill=new SolidBrush(hot)){
+     for(int n=0;n<3;n++){
+      int y=9+n*6,x=n==1?20:11;
+      g.DrawLine(pen,7,y,23,y);g.FillEllipse(fill,x-2.5f,y-2.5f,5,5);
+     }
+    }
+   }else if(gear){
     g.SmoothingMode=SmoothingMode.AntiAlias;
     g.TranslateTransform(Width/2,Height/2);
     using(var pen=new Pen(hot,1.8f)){
@@ -331,8 +339,8 @@ partial class AGA {
      case 336:c.Bounds=new Rectangle(c.Text=="Stick"?22:c.Text=="Output"?108:215,225,c.Text=="Stick"?78:98,23);c.Tag="legend";break;
      case 360:c.Top=249;break;
      case 382:c.Top=273;break;
-     case 409:c.Bounds=new Rectangle(23,611,139,31);c.Tag=null;break;
-     case 407:c.Bounds=new Rectangle(163,611,176,31);break;
+     case 409:c.Bounds=new Rectangle(23,611,131,31);c.Tag=null;break;
+     case 407:c.Bounds=new Rectangle(156,611,144,31);break;
      case 470:c.Bounds=new Rectangle(185,651,154,32);break;
      case 535:c.Bounds=new Rectangle(23,651,154,32);break;
     }

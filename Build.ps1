@@ -4,13 +4,14 @@ Push-Location $PSScriptRoot
 try {
  $csc="$env:windir/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
  $files=(Get-ChildItem src/*.cs | Sort-Object Name).FullName
- $stage=New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("AGA Plus 1.3.0 Тест "+[guid]::NewGuid().ToString('N')))
+ $stage=New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("AGA Plus 1.4.0 Тест "+[guid]::NewGuid().ToString('N')))
  Copy-Item presets $stage.FullName -Recurse
- $flags='/nologo','/platform:x64','/resource:assets/GT.png,GT.png','/win32icon:assets/Assist.ico','/codepage:65001'
+ $flags='/r:System.Runtime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll',"/r:$env:windir\System32\WinMetadata\Windows.Gaming.winmd","/r:$env:windir\System32\WinMetadata\Windows.Foundation.winmd",'/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll','/nologo','/platform:x64','/resource:assets/GT.png,GT.png','/win32icon:assets/Assist.ico','/codepage:65001'
+ $version='1.4.0'
  if($Test -or $Package){ & "$PSScriptRoot/tests/Check-Steering.ps1" }
  if($Test){
-  foreach($suite in 'RuntimeTests','UniversalTests','ReleaseTests'){
-   $entry=@{RuntimeTests='RT';UniversalTests='Runner';ReleaseTests='ReleaseTests'}[$suite]
+  foreach($suite in 'UpdateTests','VibrationTests','RuntimeTests','UniversalTests','ReleaseTests'){
+   $entry=@{UpdateTests="UpdateTests";VibrationTests='VibrationTests';RuntimeTests='RT';UniversalTests='Runner';ReleaseTests='ReleaseTests'}[$suite]
    $target=Join-Path $stage.FullName "$suite.exe"
    & $csc $flags /target:exe "/main:$entry" "/out:$target" $files "tests\$suite.cs"
    if($LASTEXITCODE){throw "Test build failed"}
@@ -26,13 +27,16 @@ try {
  & $csc $flags /target:winexe "/out:$app/AGAPlus.exe" $files
  if($LASTEXITCODE){throw "Build failed"}
  $hash=(Get-FileHash "$app/AGAPlus.exe").Hash
- "AGA Plus 1.3.0 /  Windows x64","SHA256 AGAPlus.exe $hash" | Set-Content "$app/VERSION.txt" -Encoding UTF8
- New-Item -ItemType Directory -Force dist | Out-Null
+ $meta=(Get-Item "$app/AGAPlus.exe").VersionInfo
+ if($meta.ProductVersion -cne $version -or $meta.ProductName -cne 'AGA Plus'){throw "Version metadata mismatch"}
+ "AGA Plus $version /  Windows x64","SHA256 AGAPlus.exe $hash" | Set-Content "$app/VERSION.txt" -Encoding UTF8
+ $outDir='dist'
+ New-Item -ItemType Directory -Force $outDir | Out-Null
  if($Package){
   Copy-Item docs/START*.txt,docs/NOTICES.md $app.FullName
-  $zip='dist/AGA-Plus-v1.3.0-Portable.zip'
+  $zip="$outDir/AGA-Plus-v$version-Portable.zip"
   Compress-Archive -LiteralPath $app.FullName -DestinationPath $zip -Force
-  "$((Get-FileHash $zip).Hash)  $(Split-Path $zip -Leaf)" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+  "$((Get-FileHash $zip).Hash)  $(Split-Path $zip -Leaf)" | Set-Content "$outDir/SHA256SUMS.txt" -Encoding ascii
  }
- Copy-Item $app.FullName -Destination dist -Recurse -Force
+ Copy-Item $app.FullName -Destination $outDir -Recurse -Force
 } finally {Pop-Location}

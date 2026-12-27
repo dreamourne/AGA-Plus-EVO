@@ -1,7 +1,7 @@
 ﻿---
 name: Bug report
 about: Report an AGA Plus issue
-title: "[AGA Plus 1.3.0] "
+title: "[AGA Plus 1.4.0] "
 ---
 
 ### Expected and actual result
@@ -10,11 +10,11 @@ title: "[AGA Plus 1.3.0] "
 
 ### Setup
 
-- AGA Plus, EVO and Windows versions
-- Controller, USB or wireless, XInput slot and mapping software
-- vJoy version and X device ID
-- Car, mode, Auto Calibration and Steering Range Correction
-- Display scaling for layout issues
+1. AGA Plus, EVO and Windows versions
+1. Controller, USB or wireless, XInput slot and mapping software
+1. vJoy version and X device ID
+1. Car, mode, Auto Calibration and Steering Range Correction
+1. Display scaling for layout issues
 
 ### Optional diagnostics
 

@@ -9,7 +9,7 @@ using System.IO.MemoryMappedFiles;
 using Microsoft.Win32;
 partial class AGA {
  partial class PanelForm {
-  Adapt adapt=new Adapt();Feedback feedback=new Feedback();Trace trace=new Trace();
+  Adapt adapt=new Adapt();HapticLoop feedback=new HapticLoop();Trace trace=new Trace();
   CheckBox autoGeo,traction,top,startup;
   VibrationLabel rumble;
   // Retain the existing vibration gate while deriving its state from the level.
@@ -19,7 +19,7 @@ partial class AGA {
   Level power,alpha;
   string car="",candidate="",linked="";
   int seen;
-  double nextCar,prevVal,nextBuzz,nextPlot,offline;
+  double nextCar,prevVal,nextPlot,offline;
   Dictionary<string,int> baseline=new Dictionary<string,int>();
   bool loaded,ready;
   string options=Path.Combine(root,"Plus.ini");
@@ -76,7 +76,10 @@ partial class AGA {
    checkText=Txt(p,"Waiting for a slide",360,false);
    tally=Txt(p,"",382,false);
    rumble=new VibrationLabel{Top=409,TextAlign=ContentAlignment.MiddleLeft};p.Controls.Add(rumble);
-   power=new Level{Bounds=new Rectangle(182,407,105,26),Maximum=100,Value=35};p.Controls.Add(power);
+   power=new Level{Bounds=new Rectangle(182,407,105,26),Maximum=100,Value=100};p.Controls.Add(power);
+   mixer=(SoftButton)Btn(p,"",308,611,31,delegate{using(var dialog=EffectDialog())dialog.ShowDialog(this);});
+   mixer.mixer=true;mixer.Height=31;
+   rumble.Cursor=Cursors.Hand;rumble.Click+=delegate{mixer.PerformClick();};
    alpha=new Level{Minimum=45,Maximum=100,Value=100};preferences.Controls.Add(alpha);
    Btn(p,"Hide to tray",154,470,130,Hide);
    Action restore=()=>{Show();WindowState=FormWindowState.Normal;Activate();};
@@ -247,13 +250,7 @@ partial class AGA {
   void Report(double t,double dt,double raw,double val,bool active,bool ok){
    prevVal=val;
 
-   if(t>=nextBuzz){
-    nextBuzz=t+.045;
-    if(rumble.Checked&&output&&active&&slot>=0&&feed.speed>5&&t-bind>=9){
-     double k=power.Value*.01;
-     feedback.Send(slot,k*U((feed.spin-.08)*2),k*Math.Max(feed.abs?.85:0,feed.rumble));
-    }else feedback.Stop();
-   }
+   feedback.Permit(active&&output&&t-bind>=9?t+.15:0);
    if(t>=nextPlot){
     nextPlot=t+.05;trace.Add(raw,val,active?model.assistPart:0);rim.Set(val);Readouts(raw,val,active?model.assistPart:0,feed.speed,ok);
     LockUI(ok,active,t);

@@ -86,6 +86,7 @@ partial class AGA {
   }
   void BuildPreferences(){
    var f=preferences;
+   BuildEffects();BuildUpdates();
    f.ShowInTaskbar=false;f.StartPosition=FormStartPosition.CenterParent;
    f.FormClosing+=(s,e)=>{if(e.CloseReason==CloseReason.UserClosing){e.Cancel=true;f.Hide();}};
    Disposed+=delegate{f.Dispose();};
@@ -118,11 +119,15 @@ partial class AGA {
    var f=preferences;f.SuspendLayout();f.AutoScrollPosition=Point.Empty;
    autoGeo.Visible=traction.Visible=rangeSwitch.Visible=expanded;
    more.Text=expanded?T("−   Advanced","−   Дополнительно"):T("+   Advanced","+   Дополнительно");
-   int y=expanded?495:387;
+   effectButton.Visible=expanded;effectButton.Text=T("Vibration effects…","Эффекты вибрации…");
+   int y=expanded?530:387;
    healthButton.SetBounds(22,y,171,32);aboutButton.SetBounds(201,y,171,32);
    folderButton.SetBounds(22,y+42,350,32);resetButton.SetBounds(22,y+84,350,32);
    var area=Screen.FromControl(this).WorkingArea;
-   int h=y+138;
+   updateSwitch.SetBounds(22,y+129,350,28);
+   updateCheck.SetBounds(22,y+164,350,32);
+   UpdateCaption();
+   int h=y+211;
    f.AutoScrollMinSize=new Size(384,h);
    f.ClientSize=new Size(area.Height<h+50?416:396,Math.Min(h,area.Height-50));
    if(f.Visible&&f.Top>=area.Top&&f.Bottom>area.Bottom)f.Top=Math.Max(area.Top,area.Bottom-f.Height);
