@@ -6,6 +6,8 @@ Upgrading from v1.3.0
 
 Exit AGA Plus from the tray and back up your current folder. Unzip the new download separately. Copy only AGAPlus.exe into the existing folder, replacing the old EXE. Start the app there. Keep your INI files, presets, Cars and SteeringLocks. Your existing steering binding still applies. To roll back, exit and restore your backed-up folder.
 
+If you already have v1.4.0, the updater will not offer the same version again. To get automatic restarts, follow the manual steps above once.
+
 First installation
 
 1. Exit existing AGA copies from the tray. Extract the whole ZIP into a new writable folder. Run AGAPlus.exe. No installer or administrator rights are needed for AGA Plus.
@@ -35,7 +37,7 @@ While parked, open EVO → Diagnostics → Test vibration. Left, right and both 
 Wheelspin and rear slides favour the left motor. Front washout and braking slip favour the right motor. Small road vibrations are filtered. Set Road texture to 0% to mute the remaining bumps.
 
 Updates
-At startup AGA Plus checks GitHub Releases for dreamourne/AGA-Plus-EVO. Only the check is automatic. Choose Update to download, Later to defer until the next launch, or Skip this version. Settings lets you review skipped updates and cancel a pending installation before exiting. The portable ZIP must match the GitHub SHA-256 digest. AGA Plus replaces only AGAPlus.exe after you exit, including from the tray. Launch again to use the new version. To roll back, exit AGA Plus and restore AGAPlus.previous.exe as AGAPlus.exe. Settings, presets and car calibration stay in your folder. Disable automatic checks in Settings to check manually. A failed install may leave Update-error.txt in the folder.
+AGA Plus checks GitHub Releases at startup. Choose Update to approve the download, Later to decide next time, or Skip this version. After verifying the ZIP against the GitHub SHA-256 digest, AGA Plus waits until the app is in focus and you are outside driving, loading and calibration. A notice appears for two seconds. AGA Plus then exits, backs up your profile, replaces AGAPlus.exe and restarts automatically. To roll back, exit AGA Plus and restore AGAPlus.previous.exe as AGAPlus.exe. Settings, presets and car calibration stay in your folder. Disable automatic checks in Settings to check manually. A failed install may leave Update-error.txt in the folder.
 
 Installation creates Backup-update-*.zip beside the app before replacing the EXE. This private archive includes presets and car settings. Do not post it publicly.
 

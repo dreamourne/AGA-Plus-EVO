@@ -1,4 +1,4 @@
-﻿# Troubleshooting
+# Troubleshooting
 
 | Symptom | Action |
 | --- | --- |
@@ -22,6 +22,6 @@ Use EVO → Diagnostics → Preview report. Review car identifiers and error det
 
 ## Updating
 
-If Settings shows an update failure, check the connection and folder permissions, then retry. Keep the EXE named AGAPlus.exe. Exit through the tray for installation. On an install error, check Update-error.txt. Before sharing a report, remove personal details. Do not upload Backup-update archives.
+If Settings shows an update failure, check the connection and folder permissions, then retry. Keep the EXE named AGAPlus.exe. After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically. On an install error, check Update-error.txt. Before sharing a report, remove personal details. Do not upload Backup-update archives.
 
 For older versions without the updater, exit the program and copy only AGAPlus.exe from the new ZIP into your original folder after making a backup. Do not overwrite presets. To roll back, disable updates first and restore AGAPlus.previous.exe under the original name while the app is closed.

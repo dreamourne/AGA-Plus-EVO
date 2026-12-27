@@ -8,7 +8,9 @@ Download **AGA-Plus-v1.4.0-Portable.zip** for Windows x64. New users can follow 
 2. Extract the new ZIP into a **separate folder**.
 3. Copy **only AGAPlus.exe** into your original folder, replacing the old EXE. Launch it from there. This keeps your settings, custom presets, car links and calibration files in place.
 
-If you already set up steering in EVO, keep your bindings. To go back to v1.3.0, close AGA Plus and restore the folder you backed up.
+If you already set up steering in EVO, keep your bindings. To restore your previous version, close AGA Plus and restore the folder you backed up.
+
+If you already have v1.4.0, the updater will not offer the same version again. To get automatic restarts, follow the manual steps above once.
 
 ## What changed in v1.4.0
 
@@ -26,9 +28,9 @@ If you already set up steering in EVO, keep your bindings. To go back to v1.3.0,
 > **Experimental trigger vibration**  
 > LT and RT may work in **EVO → Diagnostics → Test LT / RT** but stay silent while driving, even on an Xbox Series X|S controller. Test while parked with one controller connected. The test runs at 80% even when muted. Set both trigger sliders to 0% to keep only the normal grip motors.
 
-**Updates are optional.** At startup AGA Plus checks GitHub for stable releases. Choose **Update** to download, **Later** to wait until next launch, or **Skip this version**. In Settings you can turn off startup checks, review a skipped release or cancel installation before exiting.
+**Updates are optional.** Choose **Update** to download, **Later** to defer or **Skip this version**. You can check again in Settings.
 
-After verifying the ZIP against GitHub’s SHA-256 digest, AGA Plus backs up your profile in `Backup-update-*.zip` and replaces the app on exit. Keep this archive private. To roll back a later update, disable update checks, exit and restore `AGAPlus.previous.exe` as `AGAPlus.exe`.
+After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically. Keep this archive private. To roll back a later update, disable update checks, exit and restore `AGAPlus.previous.exe` as `AGAPlus.exe`.
 
 **PlayStation controllers.** DualShock 4 and DualSense still require a mapper that exposes one XInput controller to AGA Plus. See **EVO → Diagnostics → Pad help**. Native PlayStation input and adaptive triggers are unsupported.
 

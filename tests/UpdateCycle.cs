@@ -5,7 +5,7 @@ using System.Threading;
 
 partial class AGA {
  public static int Cycle(string[] args){
-  if(args[0]=="apply-release")return Updates.Apply(args);
+  if(args[0]=="apply-release"||args[0]=="restart-release")return Updates.Apply(args);
   if(args[0]=="rollback"){
    Updates.DetectRollback();
    return File.Exists(root+"Updates.off")?0:3;
@@ -20,7 +20,7 @@ partial class AGA {
    var app=Updates.Extract(asset,bytes);string hash=Updates.Hash(app);
    Updates.StageFile(app,tag,hash);
    if(args[3]=="damage")File.AppendAllText(root+Updates.Stage,"damage");
-   Updates.Launch(tag,hash);
+   Updates.Launch(tag,hash,true);
    Thread.Sleep(500);
    if(File.Exists(root+"AGAPlus.previous.exe"))return 5;
   }

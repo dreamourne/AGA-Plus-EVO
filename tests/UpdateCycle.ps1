@@ -1,4 +1,4 @@
-param([string]$Profile,[string]$TestRoot=[IO.Path]::GetTempPath())
+﻿param([string]$Profile,[string]$TestRoot=[IO.Path]::GetTempPath())
 $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/.."
 try{
@@ -43,6 +43,9 @@ try{
   if((Get-FileHash "$d/AGAPlus.exe").Hash -ne $expected -or (Get-FileHash "$d/AGAPlus.previous.exe").Hash -ne $old){throw 'binary mismatch'}
   'PASS child waits for exit and replaces only app'
  }
+ for($i=0;$i -lt 220 -and !(Test-Path "$d/restart-ok.txt");$i++){Start-Sleep -Milliseconds 100}
+ if(!(Test-Path "$d/restart-ok.txt")){throw "Automatic restart failed"}
+ 'PASS automatic restart of new binary in check mode'
  $backup=(Get-ChildItem "$d/Backup-update-*.zip" -File).FullName
  $snapshot=Join-Path $d 'r'
  Expand-Archive -LiteralPath $backup -DestinationPath $snapshot

@@ -1,4 +1,4 @@
-﻿# Installation and controls
+# Installation and controls
 
 [Full first-run sequence](START-EN.txt) · [Инструкция на русском](START-RU.txt)
 
@@ -7,6 +7,12 @@
 ## Upgrading from v1.3.0
 
 Close AGA Plus from the tray. Back up its folder and extract the new ZIP separately. Replace only **AGAPlus.exe** in your existing folder and launch it there. Your custom presets, car profiles and steering measurements stay in place.
+
+If you already have v1.4.0, the updater will not offer the same version again. To get automatic restarts, follow the manual steps above once.
+
+## Automatic updates
+
+After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically.
 
 ## Controllers
 

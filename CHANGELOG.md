@@ -12,7 +12,7 @@ The vibration panel includes six effects and experimental LT and RT levels. New 
 
 ### Updates and saved settings
 
-AGA Plus checks stable GitHub releases at startup and asks before downloading. Users can postpone, skip or cancel. The updater verifies the archive, backs up the profile locally and replaces the EXE on exit. For the first upgrade from v1.3.0, follow the [manual upgrade steps](README.md#upgrading-from-v130).
+AGA Plus checks stable GitHub releases at startup and asks before downloading. Users can postpone, skip or cancel. After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically. For the first upgrade from v1.3.0, follow the [manual upgrade steps](README.md#upgrading-from-v130).
 
 ## 1.3.0
 

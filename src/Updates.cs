@@ -137,11 +137,11 @@ partial class AGA {
    AtomicText(root+"Updates.off","rollback");
    File.Delete(marker);
   }
-  public static void Launch(string tag,string hash){
+  public static void Launch(string tag,string hash,bool restart=false){
    if(!String.Equals(Application.ExecutablePath,root+Target,StringComparison.OrdinalIgnoreCase)||!Newer(tag,Installed))throw new InvalidOperationException();
    File.Copy(root+Target,root+Helper,false);
    using(var p=Process.GetCurrentProcess())
-    Process.Start(new ProcessStartInfo(root+Helper,"apply-release "+p.Id+" "+tag+" "+hash){UseShellExecute=false,WorkingDirectory=root}).Dispose();
+    Process.Start(new ProcessStartInfo(root+Helper,(restart?"restart-release ":"apply-release ")+p.Id+" "+tag+" "+hash){UseShellExecute=false,WorkingDirectory=root}).Dispose();
   }
   public static int Apply(string[] args){
    try{
@@ -164,6 +164,18 @@ partial class AGA {
      AtomicText(root+"VERSION.txt","AGA Plus "+args[2].Substring(1)+" / Windows x64\r\nSHA256 AGAPlus.exe "+args[3]);
     }catch(IOException){}catch(UnauthorizedAccessException){}
     }
+    if(args[0]=="restart-release"){
+     var start=new ProcessStartInfo(root+Target){UseShellExecute=false,WorkingDirectory=root};
+#if UPDATE_TEST
+     start.Arguments="check";
+     using(var child=Process.Start(start)){
+      if(!child.WaitForExit(20000)||child.ExitCode!=0)throw new IOException("Restart failed");
+      File.WriteAllText(root+"restart-ok.txt",args[2]);
+     }
+#else
+     Process.Start(start).Dispose();
+#endif
+    }
     return 0;
    }catch(Exception ex){
     try{File.WriteAllText(root+"Update-error.txt",DateTime.UtcNow.ToString("o")+" "+ex.GetType().Name+" "+ex.HResult.ToString("X8"));}catch{}
@@ -177,7 +189,7 @@ partial class AGA {
   int updateState;
   string updateTag,updateHash;
   Updates.Asset offeredAsset;
-  bool promptPending;
+  bool promptPending,readyPending,restartAfterUpdate;
   readonly System.Windows.Forms.Timer promptTimer=new System.Windows.Forms.Timer{Interval=750};
   void UpdateCaption(){
    updateSwitch.Text=T("Check for updates at startup","Проверять обновления при запуске");
@@ -196,8 +208,8 @@ partial class AGA {
    Line(f,19,30,true).Text=T("New version available   /   ","Доступна новая версия   /   ")+tag;
    Line(f,52,27,false).Text=T("Installed   /   ","Установлена   /   ")+Updates.Installed;
    Line(f,85,66,false).Text=T(
-    "Choose Update to download from GitHub. AGA Plus will back up your settings and install the update when you exit. You can keep using your current version.",
-    "Нажмите «Обновить», чтобы скачать версию с GitHub. При выходе AGA Plus сохранит копию настроек и установит обновление. Можно остаться на текущей версии.");
+    "After the download, AGA Plus will back up your settings, install the update and restart automatically. The restart waits until you leave the track.",
+    "После загрузки AGA Plus сохранит копию настроек, установит обновление и перезапустится автоматически. Во время заезда перезапуск откладывается.");
    var notes=new LinkLabel{Text=T("Release notes on GitHub","Что нового на GitHub"),AutoSize=true,Left=24,Top=154,LinkColor=hot,ActiveLinkColor=System.Drawing.Color.White,VisitedLinkColor=hot};
    notes.LinkClicked+=delegate{OpenPage("https://github.com/"+Updates.Repo+"/releases/tag/"+tag);};f.Controls.Add(notes);
    var later=ActionButton(f,206,195,113,delegate{f.DialogResult=DialogResult.Cancel;});
@@ -217,6 +229,24 @@ partial class AGA {
    if(result==DialogResult.Ignore)AtomicText(root+"Update-skip.txt",updateTag);
    if(result==DialogResult.Yes)download();
   }
+  Form ReadyDialog(string tag){
+   var f=Dialog(510,100);
+   f.Text=T("AGA Plus update","Обновление AGA Plus");
+   f.StartPosition=FormStartPosition.CenterParent;
+   f.ControlBox=false;
+   Line(f,18,28,true).Text=T("Done! Restarting now...","Готово! Перезапускаем AGA Plus...");
+   Line(f,51,30,false).Text="AGA Plus   /   "+tag;
+   var delay=new System.Windows.Forms.Timer{Interval=2000};
+   f.Shown+=delegate{delay.Start();};
+   delay.Tick+=delegate{delay.Stop();f.DialogResult=DialogResult.OK;};
+   f.Disposed+=delegate{delay.Dispose();};
+   return f;
+  }
+  bool SafeToRestart(){
+   if(scene==Page.Drive||scene==Page.Loading||sweep.Busy||calibration.armed)return false;
+   var r=pump==null?null:pump.latest;
+   return !(r!=null&&r.online&&r.feed.speed>.15);
+  }
   void OfferUpdate(){
    if(updateState!=5||offeredAsset==null)return;
    promptPending=false;promptTimer.Stop();
@@ -232,7 +262,7 @@ partial class AGA {
    updateSwitch=Check(preferences,"",0,enabled);
    updateCheck=Btn(preferences,"",22,0,350,delegate{
     if(updateState==3){
-     updateHash=null;updateState=5;UpdateCaption();
+     readyPending=false;updateHash=null;updateState=5;UpdateCaption();
      Attempt(()=>File.Delete(root+Updates.Stage));return;
     }
     if(updateState==5){OfferUpdate();return;}
@@ -242,15 +272,27 @@ partial class AGA {
     bool requested=updateSwitch.Checked;try{
      if(requested)File.Delete(root+"Updates.off");else AtomicText(root+"Updates.off","off");
     }catch{updateSwitch.Checked=!requested;throw;}
-    if(!requested){promptPending=false;promptTimer.Stop();}
+    if(!requested){promptPending=false;if(!readyPending)promptTimer.Stop();}
     else if(updateState!=5)CheckUpdates(false);
    });};
    promptTimer.Tick+=delegate{
-    if(!promptPending||!updateSwitch.Checked){promptTimer.Stop();return;}
+    if(!readyPending&&(!promptPending||!updateSwitch.Checked)){promptTimer.Stop();return;}
     if(!Visible||WindowState==FormWindowState.Minimized||(!ContainsFocus&&!preferences.ContainsFocus))return;
-    if(scene==Page.Drive||scene==Page.Loading||sweep.Busy||calibration.armed)return;
-    var r=pump==null?null:pump.latest;
-    if(r!=null&&r.online&&r.feed.speed>.15)return;
+    if(!SafeToRestart())return;
+    if(readyPending){
+     readyPending=false;promptTimer.Stop();
+     if(updateState!=3||updateHash==null)return;
+     using(var f=ReadyDialog(updateTag)){
+      var result=f.ShowDialog(preferences.Visible?preferences:(Form)this);
+      if(IsDisposed||Disposing||updateState!=3||updateHash==null)return;
+      if(result!=DialogResult.OK||!SafeToRestart()){
+       readyPending=true;promptTimer.Start();return;
+      }
+     }
+     restartAfterUpdate=true;
+     Close();
+     return;
+    }
     OfferUpdate();
    };
    Disposed+=delegate{promptTimer.Dispose();};
@@ -262,7 +304,7 @@ partial class AGA {
    }catch(IOException){}catch(UnauthorizedAccessException){}
    FormClosed+=delegate{
     if(updateState==3&&updateHash!=null){
-     try{Updates.Launch(updateTag,updateHash);}catch(Exception ex){
+     try{Updates.Launch(updateTag,updateHash,restartAfterUpdate);}catch(Exception ex){
       try{File.WriteAllText(root+"Update-error.txt",ex.GetType().Name+" "+ex.HResult.ToString("X8"));}catch{}
      }
     }
@@ -300,6 +342,7 @@ partial class AGA {
     }catch(Exception){hash=null;}
     try{BeginInvoke(new Action(delegate{
      updateHash=hash;updateState=hash==null?4:3;UpdateCaption();
+     if(hash!=null){readyPending=true;promptTimer.Start();}
     }));}catch(InvalidOperationException){}
    });
   }
