@@ -8,15 +8,15 @@ partial class AGA {
   sealed class DeviceLight:Control {
    public bool Online {get;private set;}
    public DeviceLight(){DoubleBuffered=true;BackColor=surface;TabStop=false;AccessibleRole=AccessibleRole.StaticText;}
-   public void ShowState(bool online,string label,string status){
+   bool warning; public void ShowState(bool online,string label,string status,bool warn=false){
     string caption=label+"   /   "+status;
-    if(Online==online&&Text==caption)return;
+    if(Online==online&&Text==caption&&warning==warn)return;warning=warn;
     Online=online;Text=caption;AccessibleName=caption;Invalidate();
    }
    protected override void OnPaint(PaintEventArgs e){
     var g=e.Graphics;
     g.SmoothingMode=System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-    Color c=Online?Color.FromArgb(87,225,152):Color.FromArgb(255,111,112);
+    Color c=Online?Color.FromArgb(87,225,152):warning?Color.SandyBrown:Color.FromArgb(255,111,112);
     using(var ring=new SolidBrush(Color.FromArgb(45,c)))
     using(var dot=new SolidBrush(c)){
      g.FillEllipse(ring,10,9,20,20);g.FillEllipse(dot,14,13,12,12);
@@ -102,16 +102,13 @@ partial class AGA {
    refresh=delegate{
     var r=preview!=null?preview():pump==null?null:pump.latest;double t=watch.Elapsed.TotalSeconds;
     bool fresh=r!=null&&t-r.time<.12,found=fresh&&r.found,connected=fresh&&r.connected;
-    string pending=T("No data","Нет данных"),okText=T("Connected","Подключено");
-    inputLight.ShowState(found,found?"XInput "+r.slot:"XInput",!fresh?pending:found?okText:T("No controller","Нет геймпада"));
-    outputLight.ShowState(connected,"vJoy X #"+id,!fresh?pending:connected?okText:
-     (r.status??"").StartsWith("Busy")?T("Busy","Занято"):
-     r.status=="Missing vJoy x64 DLL"?T("DLL missing","Нет DLL"):T("Unavailable","Недоступно"));
+    Lights(inputLight,outputLight,r,fresh);
     bool busy=t-bind<9;
     var a=inventory;
     test.Observe(r,id,retryVersion,t,enable.Checked,page==2&&!busy&&!sweep.Busy);
     if(playing)return;
-    meters.Visible=page==2;state.Visible=page!=2;desc.Height=page==2?49:90;
+        meters.Visible=page<=2;state.Visible=page>2;desc.Height=page<=2?49:90;
+    if(page<=2)meters.UpdateValues(r,found,connected,id);
     f.Text=T("First Setup Wizard","Мастер настройки")+"   /   "+Build;
     step.Text="AGA PLUS    /    "+T("FIRST SETUP","НАСТРОЙКА")+"    /    0"+(page+1)+"   /   05";
     language.Text=english?"Русский":"English";
@@ -123,18 +120,20 @@ partial class AGA {
     tip.Height=76;
     if(page==0){
      header.Text=T("Connect your gamepad","Подключите геймпад");
-     desc.Text=T("Connect one Xbox controller. Move the left stick and watch the percentage below. For DualShock 4 or DualSense, use a single mapper that exposes an Xbox controller. Windows can see a device even when XInput cannot.","Подключите один геймпад Xbox. Отклоните левый стик и проверьте процент ниже. Для DualShock 4 или DualSense нужен один эмулятор Xbox. Если Windows видит устройство, это ещё не гарантирует доступ через XInput.");
-     state.Text=(found?"XInput "+r.slot+"    /    "+r.raw.ToString("0%")+"    "+a.name:T("Waiting for gamepad","Ожидание геймпада"))+"\n"+T("Detected slots","Найдены слоты")+"    /    "+a.Slots;
-     tip.Text=a.Hint(r)+(a.tools==""?"":"\n"+T("Running","Запущены")+"    /    "+a.tools);
+     desc.Text=T("Move the left stick and watch the top bar. For PS4 or PS5, use one Xbox controller mapper.","Отклоните левый стик и проверьте верхнюю полосу. Для PS4 или PS5 нужен один эмулятор геймпада Xbox.");
+     tip.Text=(found?PadTitle(a,r):a.Hint(r))+"\n"+(found&&PadInventory.Only(a.mask)<0&&a.mask!=0?
+      T("Several inputs detected. Choose one in Diagnostics.","Несколько входов. Выберите геймпад в диагностике."):
+      found?T("The lower bar shows the virtual wheel. Set it up next.","Нижняя полоса — виртуальный руль. Настроим его дальше."):
+      T("Try a USB cable. Check Windows controllers below.","Попробуйте USB. Откройте «Геймпады Windows» ниже."));
      action.Text=T("Windows controllers","Геймпады Windows");
     }else if(page==1){
      header.Text=T("Set up vJoy","Настройте vJoy");
-     desc.Text=T("Green vJoy X means you can continue. If missing, open the guide below. In Configure vJoy, check Enable vJoy at the bottom left, choose device 1 and check X under Axes. Click Apply if available.","Если vJoy X зелёная, нажмите «Далее». Если драйвера нет, откройте инструкцию ниже. В Configure vJoy проверьте Enable vJoy внизу слева, выберите устройство 1 и отметьте X в Axes. Нажмите Apply, если доступно.");
-     state.Text="vJoy X #"+id+"    /    "+(fresh?L(r.status):T("Checking…","Проверка…"))+"\n"+Hardware.versions;
-     tip.Text=fresh&&r.status!=null&&r.status.StartsWith("Busy: AGAPlus",StringComparison.OrdinalIgnoreCase)?T("Another AGA Plus has this axis. Exit it from the tray. This copy retries automatically.","Ось занята другой AGA Plus. Закройте её через трей. Подключение повторится автоматически."):connected?T("No changes needed. XInput 0 and vJoy #1 are a valid pair.","Ничего менять не нужно. XInput 0 и vJoy №1 могут работать вместе."):L(Hardware.Advice(fresh?r.status:""));
+     desc.Text=T("vJoy sends steering to EVO. If the vJoy light is green, continue. Otherwise open the setup guide below.","vJoy передаёт поворот руля в EVO. Если индикатор vJoy зелёный, переходите дальше. Иначе откройте инструкцию ниже.");
+     tip.Text=connected?T("Move the stick. The lower bar shows the steering command. You can test both directions on the next step.","Отклоните стик. Нижняя полоса показывает команду руля. На следующем шаге проверьте обе стороны."):
+      (fresh?L(Hardware.Advice(r.status)):T("Checking…","Проверка…"))+"\n"+T("In Configure vJoy, enable vJoy and check X under Axes for device #","В Configure vJoy включите Enable vJoy и ось X для устройства №")+id+".";
      action.Text=T("Install and configure vJoy","Установка и настройка vJoy");
     }else if(page==2){
-     meters.UpdateValues(r,found,connected,id);
+
      desc.Text=T("Move the left stick both ways, then release it. Both bars should follow. The lower bar shows what AGA sends to vJoy.","Отклоните левый стик в обе стороны и отпустите. Нижняя полоса показывает команду AGA для vJoy.");
      header.Text=test.Ready?T("Ready to bind","Можно назначать руль"):T("Test steering output","Проверка руля");
      tip.Text=T("Left","Влево")+"   "+(test.left?"OK":"—")+"       "+T("Right","Вправо")+"   "+(test.right?"OK":"—")+"       "+T("Centre","Центр")+"   "+(test.centred?"OK":"—")+"\n"+
@@ -156,6 +155,7 @@ partial class AGA {
      tip.Text=autoCal.Checked?T("Auto Calibration is on by default. You can turn it off in Settings.","Автокалибровка включена по умолчанию. Отключить её можно в настройках."):T("Automatic calibration is off. Your choice is saved.","Автокалибровка выключена. Ваш выбор сохранён.");
      action.Text=autoCal.Checked?T("Turn off Auto Calibration","Отключить автокалибровку"):T("Enable Auto Calibration","Включить автокалибровку");action.Enabled=!DriveInProgress(r)&&!busy;
     }
+    if(page==1&&fresh&&(r.status??"").StartsWith("Busy"))tip.Text=JoyAdvice(r.status);
     if(page==0||page==1){
      bool ok=page==0?found:connected;
      next.Text=ok?T("Next","Далее"):T("Continue without check","Продолжить без проверки");
@@ -169,3 +169,5 @@ partial class AGA {
   bool DriveInProgress(Reading r){return scene==Page.Drive||scene==Page.Loading||sweep.Busy||calibration.armed||r!=null&&r.online;}
  }
 }
+
+

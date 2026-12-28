@@ -24,7 +24,7 @@ Download the Portable ZIP from https://github.com/dreamourne/AGA-Plus-EVO/releas
 
 ## What changed in v1.4.1
 
-**This release focuses on first-time setup.** If AGA Plus says “Waiting for gamepad” or EVO keeps picking the left stick, the new wizard helps you check each connection and bind vJoy X under Wheel. If steering already works, keep your current bindings.
+Diagnostics shows detected controllers and vJoy devices with an X axis. If one pair is already connected, just move the left stick. The two bars show input and steering output. For all possible slots and IDs, open Advanced diagnostics.
 
 The **Setup wizard** checks XInput and vJoy separately. Green means connected. A red indicator tells you which device needs attention. Open **EVO → Diagnostics → Setup wizard** at any time. Use **Next**, **Back** and **Replay** to follow the offline tutorial.
 
@@ -62,7 +62,7 @@ The **Setup wizard** checks XInput and vJoy separately. Green means connected. A
 
    Open **Start → Configure vJoy**. At the bottom left, tick **Enable vJoy** only if it is unchecked. Choose device **1** or a free ID. On the left under **Axes (max 8)** tick **X**. Leave **Enable Effects**, other axes and buttons alone. Click **Apply** if available and close the window. Keep **vJoy Feeder** closed.
 
-   Reopen AGA Plus. In **Diagnostics → Find axes**, choose the same vJoy ID marked **OK** and click **Apply devices** if needed. XInput 0 and vJoy #1 work together. Their numbers do not need to match.
+   Open Diagnostics and click Refresh devices. Green means connected. If you have a choice, select the configured vJoy X device and click Apply devices while parked. XInput and vJoy numbers do not have to match.
 
 3. **Check both bars outside a drive.** Move the stick past 20% each way, then release it. Both bars should follow the same direction and return to centre. Different percentages are normal. Wait for **Ready to bind**.
 
@@ -79,7 +79,7 @@ The **Setup wizard** checks XInput and vJoy separately. Green means connected. A
 
 | What you see | What to do |
 | --- | --- |
-| XInput red, vJoy green | Leave the driver alone. Try one pad via USB, select its XInput slot in Diagnostics and click Apply devices. If Windows sees the pad but AGA does not, check your mapper or HidHide access. |
+| Gamepad red, vJoy green | Try one pad via USB. Check Gamepad help. If Windows sees the pad but AGA does not, check your mapper or HidHide access. Advanced diagnostics lets you reset a fixed slot to Auto. |
 | vJoy red, XInput green | Check Enable vJoy at the bottom left, the device ID, then X under Axes. A grey Apply button can mean nothing changed. Reopen AGA Plus after installing the driver. |
 | Busy | Exit any other AGA Plus from the tray and close vJoy Feeder. Retry Reconnect vJoy. If another app needs that device, choose a free ID in both programs and bind that axis again. |
 | Driver mismatch or missing DLL | Repair the x64 driver using its installer, then restart Windows. Avoid loose DLL downloads. |

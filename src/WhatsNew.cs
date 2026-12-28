@@ -41,15 +41,15 @@ partial class AGA {
     var h=Line(f,y,24,true);h.Width=476;h.Text=heading;
     var body=Line(f,y+26,70,false);body.Width=476;body.Text=text;
    };
-   section(68,T("First Setup Wizard","Мастер настройки"),
-    T("Check XInput and vJoy separately before binding. Test both steering directions and centre. You can replay each tutorial step in Diagnostics → Setup wizard.",
-      "Проверьте XInput и vJoy до привязки руля. Мастер покажет поворот в обе стороны и возврат в центр. Любой шаг можно повторить в разделе «Диагностика → Мастер настройки»."));
-   section(169,T("Controller reconnection","Переподключение геймпада"),
-    T("Outside a drive, Auto can recover a controller that reconnects to a new slot. If several pads are detected, choose a slot in Diagnostics. A manually selected slot stays fixed.",
-      "Вне заезда режим «Авто» может найти геймпад, если его слот изменился. При нескольких геймпадах выберите слот в диагностике. Ручной выбор сохраняется."));
-   section(270,T("Auto Calibration","Автокалибровка"),
-    T("Enabled by default for new profiles. Your saved choice stays in place. While parked, use Recalibrate range below the live graph to repeat the measurement. Brake to cancel.",
-      "Включена для новых профилей. Ваш выбор сохранён. Для повторной проверки диапазона остановитесь и нажмите «Повторить замер» под графиком. Тормоз отменяет замер."));
+   section(68,T("Simpler device selection","Простой выбор устройств"),
+    T("Diagnostics shows detected devices. If your gamepad and vJoy are already connected, you can leave the settings alone.",
+      "Диагностика показывает обнаруженные устройства. Если геймпад и vJoy подключены, менять настройки не нужно."));
+   section(169,T("Live steering test","Проверка руля"),
+    T("Move your stick in Diagnostics or Setup wizard. Compare the gamepad input with the steering command sent to vJoy before binding in EVO.",
+      "Отклоните стик в диагностике или мастере настройки. Сравните ввод геймпада и сигнал для vJoy до привязки руля в EVO."));
+   section(270,T("Advanced diagnostics","Расширенная диагностика"),
+    T("Open Advanced diagnostics to view timing and recovery details or select a specific XInput slot or vJoy ID manually.",
+      "Здесь доступны показатели задержки и переподключений, а также ручной выбор любого слота XInput и номера устройства vJoy."));
    var ok=ActionButton(f,24,373,476,delegate{f.DialogResult=DialogResult.OK;});
    ok.Text=T("Got it","Понятно");ok.BackColor=hot;ok.ForeColor=ink;
    f.AcceptButton=ok;f.CancelButton=ok;
@@ -74,3 +74,4 @@ partial class AGA {
   }
  }
 }
+

@@ -8,7 +8,7 @@
 
    Open **Start → Configure vJoy**. At the bottom left, tick **Enable vJoy** only if it is unchecked. Choose device **1** or a free ID. On the left under **Axes (max 8)** tick **X**. Leave **Enable Effects**, other axes and buttons alone. Click **Apply** if available and close the window. Keep **vJoy Feeder** closed.
 
-   Reopen AGA Plus. In **Diagnostics → Find axes**, choose the same vJoy ID marked **OK** and click **Apply devices** if needed. XInput 0 and vJoy #1 work together. Their numbers do not need to match.
+   Open Diagnostics and click Refresh devices. Green means connected. If you have a choice, select the configured vJoy X device and click Apply devices while parked. XInput and vJoy numbers do not have to match.
 
 3. **Check both bars outside a drive.** Move the stick past 20% each way, then release it. Both bars should follow the same direction and return to centre. Different percentages are normal. Wait for **Ready to bind**.
 

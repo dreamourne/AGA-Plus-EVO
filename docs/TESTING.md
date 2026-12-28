@@ -4,6 +4,7 @@ Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test out
 
 | Check | Scope and result |
 | --- | --- |
+| Device selection | Simulated empty, single, multiple and busy devices, remapped IDs, stale data and manual overrides in English and Russian. |
 | Baseline | The release checks pinned RC4 source regions including the continuous sweep and brake cancellation. Check-Steering.ps1 normalizes line endings and surrounding whitespace. |
 | Runtime | Fake inputs, disconnect, reconnect, write failure, watchdog, direct input, assisted range, bypass, shutdown and reports passed. |
 | Calibration | Synthetic car ID, spawn, sweep, stale data, interruption, curve rejection and storage scenarios passed. |

@@ -2,6 +2,10 @@
 
 ## 1.4.1
 
+Diagnostics shows detected controllers and vJoy devices with an X axis. If one pair is already connected, just move the left stick. The two bars show input and steering output. For all possible slots and IDs, open Advanced diagnostics.
+
+Setup wizard now shows both live bars on its first three steps.
+
 **Updates are now manual** so you can see exactly what you download and where it comes from. AGA Plus checks for new versions and opens GitHub only when you click **Open GitHub**. You can also choose **Later** or **Skip this version**.
 
 **This release focuses on first-time setup.** If AGA Plus says “Waiting for gamepad” or EVO keeps picking the left stick, the new wizard helps you check each connection and bind vJoy X under Wheel. If steering already works, keep your current bindings.

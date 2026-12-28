@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 partial class AGA {
@@ -34,7 +34,7 @@ partial class AGA {
   public void UpdateValues(Reading r,bool found,bool connected,uint id){
    double x=found?r.raw:0,y=connected&&found?r.value:0;
    string source=T("Gamepad","Геймпад")+(found?"   /   XInput "+r.slot:"");
-   string target="vJoy X #"+id;
+   string target=T("Steering","Руль")+"   /   vJoy X #"+id;
    if(validPad==found&&validAxis==connected&&source==padLabel&&target==axisLabel&&x==input&&y==output)return;
    input=x;output=y;
    validPad=found;validAxis=connected;
@@ -64,3 +64,4 @@ partial class AGA {
   }
  }
 }
+

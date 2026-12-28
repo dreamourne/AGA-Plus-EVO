@@ -369,7 +369,52 @@ partial class AGA {
     stats[0].Text="32.00°";stats[1].Text="72.0%";stats[2].Text="2.60 m";stats[3].Text="Ready";stats[4].Text=T("On","Вкл.");
     Screenshot(this,english?"EVO-range":"EVO-range-ru");recalibrate.Enabled=false;
     OpenDiagnostics();diagnostics.Location=new Point(-5000,-5000);
-    Screenshot(diagnostics,english?"health":"health-ru");diagnostics.Close();
+    string viewSuffix=english?"":"-ru";
+    var previousInventory=inventory;int savedPad=pad;uint savedId=id;
+    try{
+     pad=-1;id=1;
+     inventory=new PadInventory();
+     axes=new AxisList();
+     var demo=new Reading{slot=-1,status="Missing vJoy x64 DLL",feed=new Feed(),problem="None",age=-1};
+     Action refreshView=delegate{redraw=0;demo.time=watch.Elapsed.TotalSeconds;DiagnosticsTick(demo,demo.time);};
+     refreshView();
+     Expect(!padSelect.Visible&&!joySelect.Visible&&!applySelection.Visible&&!padLamp.Online&&!axisLamp.Online,"no phantom devices "+viewSuffix);
+     Screenshot(diagnostics,"missing"+viewSuffix);
+     inventory=new PadInventory{mask=4,name="Xbox Wireless Controller"};
+     demo.slot=2;demo.found=true;demo.raw=-.42;demo.value=-.38;demo.connected=true;demo.status="Connected";
+     refreshView();
+     Expect(padLamp.Online&&axisLamp.Online&&!padSelect.Visible&&!joySelect.Visible&&padName.Text.Contains("Xbox"),"single device pair "+viewSuffix);
+     Screenshot(diagnostics,"health"+viewSuffix);
+     inventory=new PadInventory{mask=10,name="Ambiguous"};demo.slot=1;
+     axes=AxisList.Read(i=>i==1||i==12?null:i==8||i==9?"Busy: example":i==4?"X axis missing":"Device not configured",i=>i==8);
+     refreshView();
+     Expect(padSelect.Visible&&joySelect.Visible&&padSelect.Items.Count==3&&joySelect.Items.Count==3&&!padName.Text.Contains("Ambiguous"),"sparse device lists filter missing axes "+viewSuffix);
+     joySelect.SelectedIndex=1;SelectionState();
+     Expect(Pick(joySelect).busy&&!applySelection.Enabled,"busy axis cannot be applied "+viewSuffix);
+     refreshView();Screenshot(diagnostics,"busy"+viewSuffix);
+     joySelect.SelectedIndex=2;padSelect.SelectedIndex=2;SelectionState();
+     Expect(Pick(joySelect).key==12&&Pick(padSelect).key==3&&applySelection.Enabled,"sparse ID mapping "+viewSuffix);
+     refreshView();Screenshot(diagnostics,"multiple"+viewSuffix);
+     var profilePath=Path.Combine(root,"AGA.ini");
+     var original=File.Exists(profilePath)?File.ReadAllBytes(profilePath):null;
+     try{
+      File.WriteAllLines(profilePath,new[]{"Pad=-1","VJoy=1","Rate=0.42"});
+      ApplyDevices();
+      var written=File.ReadAllLines(profilePath);
+      Expect(pad==3&&id==12&&Array.IndexOf(written,"Pad=3")>=0&&Array.IndexOf(written,"VJoy=12")>=0&&Array.IndexOf(written,"Rate=0.42")>=0,"save true IDs without losing tuning "+viewSuffix);
+     }finally{
+      if(original!=null)File.WriteAllBytes(profilePath,original);else File.Delete(profilePath);
+      pad=-1;id=1;
+     }
+     SwitchDetail(true);refreshView();
+     Expect(joySelect.Items.Count==16&&padSelect.Items.Count==5&&readouts[5].Visible&&!liveBars.Visible,"manual overrides in advanced only "+viewSuffix);
+     Screenshot(diagnostics,"advanced-devices"+viewSuffix);
+     SwitchDetail(false);demo.connected=false;demo.status="X axis missing";inventory=new PadInventory{mask=2};axes=new AxisList{available=1<<12};refreshView();
+     Expect(joySelect.Visible&&Pick(joySelect)==null&&!applySelection.Enabled&&id==1,"different saved output needs explicit choice "+viewSuffix);
+     Screenshot(diagnostics,"other-axis"+viewSuffix);
+     redraw=0;DiagnosticsTick(demo,demo.time+1);
+     Expect(!padLamp.Online&&!axisLamp.Online,"stale signal not green "+viewSuffix);
+    }finally{inventory=previousInventory;pad=savedPad;id=savedId;diagnostics.Close();}
     Console.WriteLine("PASS virtual work areas 100/125/150% "+(english?"EN":"RU"));
    }
    power.Value=57;traction.Checked=false;ChangeLanguage(false);
@@ -378,8 +423,3 @@ partial class AGA {
  }
 }
 class ReleaseTests{[STAThread]static int Main(){try{AGA.CheckRelease();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}}
-
-
-
-
-

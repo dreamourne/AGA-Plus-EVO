@@ -55,7 +55,7 @@ partial class AGA {
    return b.ToString();
   }
   Button DiagnosticButton(Form f,string text,int x,int y,int w,Action click){
-   var b=new Button{Text=L(text),Bounds=new Rectangle(x,y,w,34),BackColor=surface,ForeColor=Color.White,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand};
+   var b=new StepButton{Text=L(text),Bounds=new Rectangle(x,y,w,34),BackColor=surface,ForeColor=Color.White,FlatStyle=FlatStyle.Flat,Cursor=Cursors.Hand};
    b.FlatAppearance.BorderColor=edge;b.Click+=delegate{Attempt(click);};f.Controls.Add(b);return b;
   }
   void PreviewReport(){
@@ -78,8 +78,8 @@ partial class AGA {
     "Xbox pads use XInput directly. For PS4 or PS5, use one mapper that exposes a virtual Xbox controller to AGA Plus. Native PlayStation input is not supported.",
     "Xbox работает через XInput. Для PS4 или PS5 нужен один эмулятор, который показывает AGA Plus виртуальный геймпад Xbox. Прямого подключения PlayStation пока нет.");
    Line(f,142,83,false).Text=T(
-    "1. Park the car. Select the XInput slot in Diagnostics and apply devices. Move the left stick and check the Stick graph. vJoy is the steering output, separate from the pad.",
-    "1. Остановитесь. В диагностике выберите слот XInput и примените настройки. Отклоните левый стик и проверьте график. vJoy нужен отдельно для вывода руля.");
+    "1. Park the car. Move the left stick and check both bars. If several inputs appear, choose one and click Apply devices. vJoy is the steering output, separate from the pad.",
+    "1. Остановитесь. Отклоните левый стик и проверьте полосы. Если входов несколько, выберите нужный и нажмите «Применить». vJoy нужен отдельно для вывода руля.");
    Line(f,228,85,false).Text=T(
     "2. Test vibration while parked. Expect left, right, then both. The test runs at 80% even if muted. For PlayStation, rumble depends on the mapper and connection. Adaptive triggers are not supported.",
     "2. На месте включите тест вибрации. Слева, справа, затем оба мотора на 80% даже при нулевой силе. На PS отдача зависит от эмулятора и подключения. Адаптивные курки не поддерживаются.");
@@ -87,80 +87,30 @@ partial class AGA {
    return f;
   }
   void PadHelp(){using(var guide=PadGuide())guide.ShowDialog(diagnostics);}
-  void OpenDiagnostics(){
-   if(diagnostics!=null&&!diagnostics.IsDisposed){diagnostics.Activate();return;}
-   Form f=diagnostics=new Form{Text=Build+"   /   "+L("Diagnostics"),Icon=Icon,BackColor=ink,ForeColor=Color.White,Font=new Font("Segoe UI",14,FontStyle.Regular,GraphicsUnit.Pixel),
-    FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(548,606),AutoScroll=true};
-   f.Controls.Add(new Label{Text=L("DIAGNOSTICS    /    LIVE"),Font=new Font("Segoe UI",13,FontStyle.Bold),ForeColor=hot,Bounds=new Rectangle(18,14,290,29)});
-   DiagnosticButton(f,T("Setup wizard","Мастер настройки"),322,7,206,delegate{f.Close();OpenSetup();});
-   var names=Names();readouts=new Label[names.Length];
-   for(int i=0;i<names.Length;i++){
-    int y=50+28*i;
-    f.Controls.Add(new Label{Text=L(names[i]),ForeColor=muted,Bounds=new Rectangle(20,y,155,26),TextAlign=ContentAlignment.MiddleLeft});
-    readouts[i]=new Label{BackColor=surface,Bounds=new Rectangle(180,y,348,26),AutoEllipsis=true,TextAlign=ContentAlignment.MiddleLeft};
-    f.Controls.Add(readouts[i]);
-   }
-   f.Controls.Add(new Label{Text=T("  Timing covers AGA only. Review the report before sharing.","  Задержка только AGA. Проверьте отчёт перед отправкой."),Bounds=new Rectangle(12,393,520,27),ForeColor=muted});
-   padSelect=new ComboBox{Bounds=new Rectangle(20,427,169,30),DropDownStyle=ComboBoxStyle.DropDownList};
-   joySelect=new ComboBox{Bounds=new Rectangle(199,427,129,30),DropDownStyle=ComboBoxStyle.DropDownList};
-   padSelect.Items.Add(L("Auto · first slot"));for(int i=0;i<4;i++)padSelect.Items.Add("XInput "+i);
-   for(int i=1;i<=16;i++)joySelect.Items.Add("vJoy X #"+i);
-   padSelect.SelectedIndex=pad+1;joySelect.SelectedIndex=(int)id-1;
-   f.Controls.AddRange(new Control[]{padSelect,joySelect});
-   DiagnosticButton(f,"Apply devices",339,424,189,ApplyDevices);
-   DiagnosticButton(f,"Reconnect vJoy",20,470,247,delegate{if(!Stopped())return;CancelAction("Manual reconnect");retryVersion++;});
-   DiagnosticButton(f,"Preview report…",278,470,250,PreviewReport);
-   axisHelp=new Label{Bounds=new Rectangle(20,510,512,57),ForeColor=hot};
-   f.Controls.Add(axisHelp);
-   DiagnosticButton(f,T("Find axes","Найти оси"),20,564,158,delegate{
-    if(!Stopped()||sweep.Busy||watch.Elapsed.TotalSeconds-bind<9)return;
-    Hardware.Scan();RefreshSlots();
-   });
-   DiagnosticButton(f,T("Get vJoy","Скачать vJoy"),187,564,158,delegate{OpenPage(DriverPage);});
-   DiagnosticButton(f,T("Pad help","Геймпад"),354,564,174,PadHelp);
-   AddMotorTest(f);RefreshSlots();
-   f.ClientSize=new Size(Math.Min(548,Screen.FromControl(this).WorkingArea.Width-25),Math.Min(659,Screen.FromControl(this).WorkingArea.Height-55));
-   redraw=0;DiagnosticsTick(pump==null?null:pump.latest,watch.Elapsed.TotalSeconds);f.Show(this);
-  }
-  void RefreshSlots(){
-   var ready=Hardware.slots.Split(',');
-   int selected=joySelect.SelectedIndex;
-   joySelect.DropDownWidth=175;
-   for(int i=1;i<=16;i++){
-    bool found=Array.Exists(ready,s=>s.Trim()==i.ToString());
-    joySelect.Items[i-1]="vJoy X #"+i+(found?" OK":"");
-   }
-   joySelect.SelectedIndex=selected;
-  }
   bool Stopped(){
    var r=pump==null?null:pump.latest;
    if((scene==Page.Drive&&(r==null||!r.online||watch.Elapsed.TotalSeconds-r.time>.12))||(r!=null&&r.online&&r.feed.speed>.15)){MessageBox.Show(diagnostics,L("Stop the car first."),Build);return false;}
    return true;
   }
   void ApplyDevices(){
-   if(!Stopped())return;
+   if(!Stopped()||sweep.Busy||calibration.armed||watch.Elapsed.TotalSeconds-bind<9)return;
+   var input=Pick(padSelect);var outputChoice=Pick(joySelect);
+   int nextPad=padSelect.Visible&&input!=null?input.key:pad;
+   uint nextId=joySelect.Visible&&outputChoice!=null?(uint)outputChoice.key:id;
+   if(nextId!=id&&outputChoice.busy)return;
+   if(nextPad==pad&&nextId==id)return;
+   if(!advancedDevices&&((nextPad!=pad&&nextPad>=0&&(inventory.mask&(1<<nextPad))==0)||
+      (nextId!=id&&(axes.available&(1<<(int)nextId))==0)))return;
    CancelAction("Devices selected");
    int oldPad=pad;uint oldId=id;
-   pad=padSelect.SelectedIndex-1;id=(uint)joySelect.SelectedIndex+1;
+   pad=nextPad;id=nextId;
    try{
     string path=root+"AGA.ini";
     var lines=new System.Collections.Generic.List<string>(File.ReadAllLines(path));
     lines.RemoveAll(l=>l.StartsWith("Pad=")||l.StartsWith("VJoy="));
     lines.Add("Pad="+pad);lines.Add("VJoy="+id);
     Atomic(path,lines);recoveryPad.Reset();retryVersion++;resetVersion++;
-   }catch{pad=oldPad;id=oldId;throw;}
-  }
-  void DiagnosticsTick(Reading r,double t){
-   if(diagnostics==null||diagnostics.IsDisposed||t<redraw)return;
-   axisHelp.Text=(r==null?T("Waiting for device status","Ожидание состояния устройств"):L(Hardware.Advice(r.status)))+"\n"+(r!=null&&r.status=="Driver mismatch"?Hardware.versions:T("Find axes marks usable IDs with OK. Park before changing.","Поиск отметит оси меткой OK. Меняйте только на стоянке."));
-   var detected=inventory;
-   if(r!=null&&(!r.found||PadInventory.Only(detected.mask)<0&&detected.mask!=0))
-    axisHelp.Text=detected.Hint(r)+"\nXInput   /   "+detected.Slots+(detected.tools==""?"":"    "+detected.tools);
-   else if(r!=null&&r.connected)axisHelp.Text=BindAdvice(r,t)+"\nXInput   /   "+detected.Slots;
-   UpdateTest(r,t);
-   redraw=t+.15;string[] text=Metrics(r,t);
-   if(r!=null&&r.found&&detected.name!=""&&PadInventory.Only(detected.mask)==r.slot)text[0]="XInput "+r.slot+"   /   "+detected.name;
-   for(int i=0;i<text.Length;i++)readouts[i].Text="  "+(i==3?text[i]:L(text[i]));
+   }catch{pad=oldPad;id=oldId;throw;} ShowChoices(inventory.mask,true);
   }
  }
 }

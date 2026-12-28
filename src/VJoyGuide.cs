@@ -28,9 +28,9 @@ partial class AGA {
     else MessageBox.Show(f,T("Search Windows Start for Configure vJoy. If missing, complete step 2.","Найдите Configure vJoy через «Пуск». Если программы нет, выполните шаг 2."),f.Text);
    }).Text=T("Open Configure vJoy","Открыть Configure vJoy");
    row(488,26,T("04    Verify in AGA Plus","04    Проверка в AGA Plus"),true);
-   row(516,72,T("Check for Connected. Otherwise use Diagnostics → Find axes, select the same vJoy ID marked OK and click Apply devices. Test both steering bars before opening Wheel.",
-    "Проверьте статус «Подключено». Иначе в диагностике нажмите «Найти оси», выберите тот же ID с OK и нажмите «Применить». Проверьте обе полосы до привязки Wheel."),false);
-   ActionButton(f,24,590,522,f.Close).Text=T("Back to setup","Вернуться в мастер");
+   row(516,72,T("In Diagnostics, click Refresh devices. If vJoy is green, no selection is needed. Otherwise select your configured X axis and apply while parked.",
+    "В диагностике нажмите «Обновить устройства». Зелёный vJoy уже подключён. Иначе выберите настроенную ось X и нажмите «Применить» на стоянке."),false);
+   ActionButton(f,24,590,522,f.Close).Text=T("Back","Назад");
    return f;
   }
  }
