@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -65,7 +65,7 @@ partial class AGA {
   bool CanShowNews(){
    return Visible&&WindowState!=FormWindowState.Minimized&&ContainsFocus&&
     (setup==null||!setup.Visible)&&scene!=Page.Pause&&watch.Elapsed.TotalSeconds-bind>=9&&
-    updateState!=3&&updateState!=6&&SafeToRestart();
+    SafeToNotify();
   }
   void StartNews(){
    newsTimer.Tick+=delegate{if(CanShowNews())ShowNews(this);};

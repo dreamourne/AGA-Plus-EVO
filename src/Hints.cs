@@ -100,8 +100,8 @@ partial class AGA {
    Explain(languageChoice,"Язык интерфейса и подсказок.|Language for controls and tooltips.");
    mixer.AccessibleName=T("Vibration effects","Эффекты вибрации");
    Explain(mixer,"Открыть настройки вибрации и вернуть значения по умолчанию.|Tune individual effects or restore vibration defaults.");
-   Explain(updateSwitch,"Проверять стабильные релизы GitHub при запуске. Загрузка только с вашего согласия.|Check stable releases at launch. Downloads require your approval.");
-   Explain(updateCheck,"Проверить релиз, открыть предложение или отменить установку до выхода.|Check for releases, review an offer or cancel installation before exit.");
+   Explain(updateSwitch,"При запуске проверять номер версии на GitHub. Установка вручную.|Check the version on GitHub at startup. Updates are installed manually.");
+   Explain(updateCheck,"Проверить версию или открыть уведомление со ссылкой на GitHub.|Check for updates or view the notice with a link to GitHub.");
    Explain(effectButton,"Отдельная сила вибрации шин, ABS, поребриков, передач, двигателя и дороги.|Tune grip, ABS, kerbs, shifts, engine and road vibration.");
    Explain(more,"Параметры геометрии, сцепления и коррекции диапазона.|Geometry, tyre slip and range correction.");
    Explain(folderButton,"Открыть папку с настройками, пресетами и замерами.|Open the folder containing settings, presets and measurements.");

@@ -1,10 +1,10 @@
-﻿AGA Plus    /    1.4.1    /    Windows x64
+AGA Plus    /    1.4.1    /    Windows x64
 
 English is the default. Choose Русский on first launch or in Settings (gear icon). The selection is saved.
 
-Upgrading from v1.4.0? Keep your current folder. Open Settings → Check for updates and choose Update. Once downloaded, leave the track and bring AGA Plus to the foreground. The revised v1.4.0 restarts automatically. On the first v1.4.0 build, Cancel installation means the update is queued. Exit AGA Plus from the tray, wait a few seconds and reopen it. Clicking Cancel removes the download.
+In v1.4.0, choose Later and upgrade manually.
 
-For a manual upgrade, exit AGA Plus, back up your folder and extract the ZIP elsewhere. Replace only AGAPlus.exe in the original folder. Keep your INI files, presets, car links, calibrations and EVO bindings. The in-app update also replaces only the executable. Older text guides in that folder may still describe v1.4.0.
+Download the Portable ZIP from https://github.com/dreamourne/AGA-Plus-EVO/releases/latest and extract it separately. Exit AGA Plus from the tray, back up your entire folder and replace only AGAPlus.exe. Keep your INI files, presets, Cars and SteeringLocks. To roll back, close the app and restore the backup.
 
 The wizard opens automatically on a fresh profile. Reopen it via EVO > Diagnostics > Setup wizard. Watch setup tutorial plays a local simulation. It does not operate your devices.
 
@@ -45,9 +45,9 @@ While parked, open EVO → Diagnostics → Test vibration. Left, right and both 
 Wheelspin and rear slides favour the left motor. Front washout and braking slip favour the right motor. Small road vibrations are filtered. Set Road texture to 0% to mute the remaining bumps.
 
 Updates
-AGA Plus checks GitHub Releases at startup. Choose Update to approve the download, Later to decide next time, or Skip this version. After verifying the ZIP against the GitHub SHA-256 digest, AGA Plus waits until the app is in focus and you are outside driving, loading and calibration. A notice appears for two seconds. AGA Plus then exits, backs up your profile, replaces AGAPlus.exe and restarts automatically. To roll back, exit AGA Plus and restore AGAPlus.previous.exe as AGAPlus.exe. Settings, presets and car calibration stay in your folder. Disable automatic checks in Settings to check manually. A failed install may leave Update-error.txt in the folder.
+Choose Open GitHub to visit the latest release in your browser. AGA Plus only checks the version. It never downloads or installs updates. Later dismisses the notice. Skip this version silences reminders for that release only. Manual checks still work.
 
-Installation creates Backup-update-*.zip beside the app before replacing the EXE. This private archive includes presets and car settings. Do not post it publicly.
+
 
 Trigger vibration / Experimental
 Triggers may work during the diagnostic test but stay silent in EVO, even on Xbox Series X|S controllers.

@@ -1,4 +1,4 @@
-﻿# First setup for Windows x64
+# First setup for Windows x64
 
 [Русский](../README-RU.md)
 
@@ -33,8 +33,8 @@
 
 ## Updating an existing copy
 
-**Upgrading from v1.4.0?** Keep your current folder. Open **Settings → Check for updates** and choose **Update**. Once downloaded, leave the track and bring AGA Plus to the foreground. The revised v1.4.0 restarts automatically. On the first v1.4.0 build, **Cancel installation** means the update is queued. Exit AGA Plus from the tray, wait a few seconds and reopen it. Clicking Cancel removes the download.
+Choose Open GitHub to visit the latest release in your browser. AGA Plus only checks the version. It never downloads or installs updates. Later dismisses the notice. Skip this version silences reminders for that release only. Manual checks still work.
 
-For a manual upgrade, exit AGA Plus, back up your folder and extract the ZIP elsewhere. Replace **only AGAPlus.exe** in the original folder. Keep your INI files, presets, car links, calibrations and EVO bindings. The in-app update also replaces only the executable. Older text guides in that folder may still describe v1.4.0.
+Download the Portable ZIP from https://github.com/dreamourne/AGA-Plus-EVO/releases/latest and extract it separately. Exit AGA Plus from the tray, back up your entire folder and replace only AGAPlus.exe. Keep your INI files, presets, Cars and SteeringLocks. To roll back, close the app and restore the backup.
 
 [Calibration](CALIBRATION.md) / [Troubleshooting](TROUBLESHOOTING.md)

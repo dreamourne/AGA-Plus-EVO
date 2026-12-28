@@ -143,7 +143,6 @@ partial class AGA {
  }
  [STAThread]
  static int Main(string[] args){
-  if(args.Length==4&&(args[0]=="apply-release"||args[0]=="restart-release"))return Updates.Apply(args);
   if(args.Length==0)return SingleWindow(args);
   if(args.Length>0 && args[0]=="verify")return VerifyPlus();
   if(args.Length>0 && args[0]=="watch")return Watch();

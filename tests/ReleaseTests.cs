@@ -311,16 +311,7 @@ partial class AGA {
     more.PerformClick();Expect(expanded&&rangeSwitch.Visible&&traction.Visible&&autoGeo.Visible,"advanced opens");
     Screenshot(preferences,en?"advanced":"advanced-ru");
     updateTag="v1.4.2";
-    using(var ready=ReadyDialog(updateTag)){
-     ready.StartPosition=FormStartPosition.Manual;ready.Location=new Point(-5000,-5000);
-     ready.Shown+=delegate{ready.BeginInvoke(new Action(delegate{
-      Screenshot(ready,en?"ready":"ready-ru");
-     }));};
-     var elapsed=System.Diagnostics.Stopwatch.StartNew();
-     Expect(ready.ShowDialog(preferences)==DialogResult.OK&&elapsed.ElapsedMilliseconds>=1950,"automatic restart notice "+(en?"EN":"RU"));
-    }
-    int requests=0;
-    foreach(int target in new[]{-2,-1,206,24,329}){
+    int requests=0;foreach(int target in new[]{-2,-1,228,24,330}){
      using(var offer=UpdateDialog(updateTag)){
       offer.StartPosition=FormStartPosition.Manual;offer.Location=new Point(-5000,-5000);
       offer.Shown+=delegate{offer.BeginInvoke(new Action(delegate{
@@ -331,14 +322,10 @@ partial class AGA {
       }));};
       var result=offer.ShowDialog(preferences);
       DecideUpdate(result,delegate{requests++;});
-      Expect(requests==(target==329?1:0),"download consent "+target);
+      Expect(requests==(target==330?1:0),"GitHub button consent "+target);
       if(target==24)Expect(IsSkipped(updateTag)&&!IsSkipped("v1.4.3"),"skip one version only");
      }
     }
-    updateState=3;updateHash="test";UpdateCaption();
-    File.WriteAllText(root+Updates.Stage,"test");
-    updateCheck.PerformClick();
-    Expect(updateState==5&&updateHash==null&&!File.Exists(root+Updates.Stage),"cancel pending installation");
     updateState=0;updateTag=null;UpdateCaption();
     using(var guide=PadGuide()){
      guide.StartPosition=FormStartPosition.Manual;guide.Location=new Point(-5000,-5000);guide.Show();
@@ -391,6 +378,7 @@ partial class AGA {
  }
 }
 class ReleaseTests{[STAThread]static int Main(){try{AGA.CheckRelease();return 0;}catch(Exception e){Console.WriteLine(e);return 1;}}}
+
 
 
 

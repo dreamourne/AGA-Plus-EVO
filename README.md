@@ -18,9 +18,9 @@ AGA Plus turns the left stick into a virtual steering axis for **Assetto Corsa E
 
 ## Updating an existing installation
 
-**Upgrading from v1.4.0?** Keep your current folder. Open **Settings → Check for updates** and choose **Update**. Once downloaded, leave the track and bring AGA Plus to the foreground. The revised v1.4.0 restarts automatically. On the first v1.4.0 build, **Cancel installation** means the update is queued. Exit AGA Plus from the tray, wait a few seconds and reopen it. Clicking Cancel removes the download.
+**Already using v1.4.0 or the earlier v1.4.1 build?** Choose **Later** if prompted and download the current Portable ZIP here. The first v1.4.1 build was withdrawn after a Microsoft Defender alert. The cause remains unconfirmed. The replacement has the same version number, so earlier v1.4.1 installations will not prompt you. If Defender blocks a file, leave it quarantined.
 
-For a manual upgrade, exit AGA Plus, back up your folder and extract the ZIP elsewhere. Replace **only AGAPlus.exe** in the original folder. Keep your INI files, presets, car links, calibrations and EVO bindings. The in-app update also replaces only the executable. Older text guides in that folder may still describe v1.4.0.
+Download the Portable ZIP from https://github.com/dreamourne/AGA-Plus-EVO/releases/latest and extract it separately. Exit AGA Plus from the tray, back up your entire folder and replace only AGAPlus.exe. Keep your INI files, presets, Cars and SteeringLocks. To roll back, close the app and restore the backup.
 
 ## What changed in v1.4.1
 
@@ -48,9 +48,9 @@ The **Setup wizard** checks XInput and vJoy separately. Green means connected. A
 
 ![Vibration settings in v1.4.1](docs/screenshots/effects.png)
 
-**Updates are optional.** Choose **Update** to download, **Later** to defer or **Skip this version**. You can check again in Settings.
+**Updates are now manual** so you can see exactly what you download and where it comes from. AGA Plus checks for new versions and opens GitHub only when you click **Open GitHub**. You can also choose **Later** or **Skip this version**.
 
-After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically. Keep this archive private. To roll back a later update, disable update checks, exit and restore `AGAPlus.previous.exe` as `AGAPlus.exe`.
+
 
 **PlayStation controllers.** DualShock 4 and DualSense still require a mapper that exposes one XInput controller to AGA Plus. See **EVO → Diagnostics → Pad help**. Native PlayStation input and adaptive triggers are unsupported.
 

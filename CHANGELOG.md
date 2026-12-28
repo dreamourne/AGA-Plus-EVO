@@ -2,6 +2,8 @@
 
 ## 1.4.1
 
+**Updates are now manual** so you can see exactly what you download and where it comes from. AGA Plus checks for new versions and opens GitHub only when you click **Open GitHub**. You can also choose **Later** or **Skip this version**.
+
 **This release focuses on first-time setup.** If AGA Plus says “Waiting for gamepad” or EVO keeps picking the left stick, the new wizard helps you check each connection and bind vJoy X under Wheel. If steering already works, keep your current bindings.
 
 The **Setup wizard** checks XInput and vJoy separately. Green means connected. A red indicator tells you which device needs attention. Open **EVO → Diagnostics → Setup wizard** at any time. Use **Next**, **Back** and **Replay** to follow the offline tutorial.

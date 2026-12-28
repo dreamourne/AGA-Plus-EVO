@@ -1,4 +1,4 @@
-﻿# AGA Plus 1.4.1 verification
+# AGA Plus 1.4.1 verification
 
 Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test output includes a temporary directory for screenshots. Hardware is simulated unless a developer explicitly enables the optional read-only device check.
 
@@ -9,7 +9,7 @@ Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test out
 | Calibration | Synthetic car ID, spawn, sweep, stale data, interruption, curve rejection and storage scenarios passed. |
 | User interface | Off-screen WinForms audit passed 24 combinations per language. Tooltips covered 59 controls per theme and language. Work-area simulations passed at 100%, 125% and 150% equivalents. |
 | Portable | Fresh directory with spaces and Cyrillic characters, built-in tests, preview rendering and all six bundled presets passed. Missing devices were simulated. An unavailable directory was rejected. |
-| Update | Run `./tests/UpdateCycle.ps1` after a stable package build. It tests the child process, corruption rejection, backup, restart and rollback using a disposable local profile. The optional live UpdateTests check only downloads and verifies the current public asset. |
+| Update | UpdateTests checks stable version selection and a fixed GitHub URL. ReleaseTests checks dismissal and confirmation in both languages. Optional live mode queries metadata only. |
 | PlayStation | XInput mapping only. USB, Bluetooth and rumble forwarding on physical DualShock 4 and DualSense devices still need owner testing. |
 | Installed driver | Read-only check on the development computer found vJoy via registry, matched version 222 hex for both sides and detected a busy device. No live axis ownership was requested by this check. |
 
@@ -29,7 +29,7 @@ The trigger test can work while LT and RT stay silent during a drive. This was o
 1. Test physical Xbox and mapped PlayStation pads, wireless disconnect, second pad, occupied axis and release. Check neutral and recovery while parked.
 1. Bind the axis in EVO, run fresh and cached calibration, cancel a sweep, compare both stationary endpoints and restart EVO. Check Default and Drift independently. Repeat after changing steering setup.
 
-The migration audit used a local release fixture with the original and revised 1.4.0 binaries, compared profile files and backups, and checked rollback. Restart was tested separately in check mode. Public GitHub delivery needs verification after publication.
+The older updater and its backup and rollback tests do not apply to the notification-only build.
 
 Work-area simulation is a screen-fit check. It does not change Windows DPI. A fresh folder on the development PC does not verify driver installation or a clean operating system.
 
