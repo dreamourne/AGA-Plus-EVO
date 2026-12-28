@@ -1,4 +1,4 @@
-﻿# AGA Plus 1.4.0 verification
+﻿# AGA Plus 1.4.1 verification
 
 Run `.\Build.ps1 -Test -Package` on an interactive Windows x64 desktop. Test output includes a temporary directory for screenshots. Hardware is simulated unless a developer explicitly enables the optional read-only device check.
 
@@ -29,7 +29,7 @@ The trigger test can work while LT and RT stay silent during a drive. This was o
 1. Test physical Xbox and mapped PlayStation pads, wireless disconnect, second pad, occupied axis and release. Check neutral and recovery while parked.
 1. Bind the axis in EVO, run fresh and cached calibration, cancel a sweep, compare both stationary endpoints and restart EVO. Check Default and Drift independently. Repeat after changing steering setup.
 
-Local rollback was tested with an isolated folder and a simulated release. A full live upgrade from GitHub still needs a newer published release.
+The migration audit used a local release fixture with the original and revised 1.4.0 binaries, compared profile files and backups, and checked rollback. Restart was tested separately in check mode. Public GitHub delivery needs verification after publication.
 
 Work-area simulation is a screen-fit check. It does not change Windows DPI. A fresh folder on the development PC does not verify driver installation or a clean operating system.
 

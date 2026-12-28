@@ -4,10 +4,10 @@ Push-Location $PSScriptRoot
 try {
  $csc="$env:windir/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
  $files=(Get-ChildItem src/*.cs | Sort-Object Name).FullName
- $stage=New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("AGA Plus 1.4.0 Тест "+[guid]::NewGuid().ToString('N')))
+ $stage=New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("AGA Plus 1.4.1 Тест "+[guid]::NewGuid().ToString('N')))
  Copy-Item presets $stage.FullName -Recurse
  $flags='/r:System.Runtime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll',"/r:$env:windir\System32\WinMetadata\Windows.Gaming.winmd","/r:$env:windir\System32\WinMetadata\Windows.Foundation.winmd",'/r:System.IO.Compression.dll','/r:System.Web.Extensions.dll','/nologo','/platform:x64','/resource:assets/GT.png,GT.png','/win32icon:assets/Assist.ico','/codepage:65001'
- $version='1.4.0'
+ $version='1.4.1'
  if($Test -or $Package){ & "$PSScriptRoot/tests/Check-Steering.ps1" }
  if($Test){
   foreach($suite in 'UpdateTests','VibrationTests','RuntimeTests','UniversalTests','ReleaseTests'){

@@ -49,7 +49,7 @@ partial class AGA {
    {"AGA.ini","Rate=0.4 RateIncrease=0.1 TargetSlip=1 Counter=0.5 DynamicLimit=0.4 Response=0.35 MaxSelfDeg=90 Damping=0.5 DeadZone=0.08 SlipDeg=7 LockDeg=32 Wheelbase=2.6 SideSign=1 YawSign=1 Pad=-1 VJoy=1"},
    {"Triggers.ini","80 60"},
    {"Vibration.ini","100 100 100 40 0 30"},
-   {"Plus.ini","True True True True 100 100 False False True"},
+   {"Plus.ini","True True True True 100 100 False True True"},
    {"AngleHold.ini","AngleHold=100 TransitionSpeed=50 SpinProtection=40"},
    {"Theme.ini","Teal"},{"Hints.ini","EN"}};
  static void ResetPreferences(){

@@ -172,6 +172,8 @@ partial class AGA {
   public void SetAutomatic(bool value){autoCal.Checked=value;Remember();}
   public void CheckAutoOff(){Assert(!autoCal.Checked&&autoGeo.Checked&&rangeSwitch.Checked,"persist toggle");SetAutomatic(true);}
   public void TestIdentification(string display,string id){
+   // Exercise manual arming explicitly, independent of the first-run default.
+   autoCal.Checked=false;
    for(int i=0;i<3;i++)IdentifyCar(display,id);
    Assert(Lock()==expectedLock&&LockSource()=="saved","UI saved");
    output=true;LockUI(true,true,20);Assert(recalibrate.Enabled,"recalibrate");

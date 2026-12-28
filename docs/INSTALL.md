@@ -1,36 +1,40 @@
-# Installation and controls
+﻿# First setup for Windows x64
 
-[Full first-run sequence](START-EN.txt) · [Инструкция на русском](START-RU.txt)
+[Русский](../README-RU.md)
 
-![First launch example with no pad or driver](screenshots/welcome.png)
+1. **Check the controller first.** Exit older copies from the tray. Extract the entire Portable ZIP into a writable folder. Connect one controller and start AGAPlus.exe. Open **EVO → Diagnostics → Setup wizard** if needed. Move the left stick. If XInput stays red, check the controller in **Win + R → joy.cpl → Properties** and try a USB data cable. AGA needs an XInput controller. PS4 and PS5 pads need one Xbox-compatible mapping.
 
-## Upgrading from v1.3.0
+2. **Check vJoy X.** Green and Connected? Skip to step 3. If vJoy is missing, close EVO and exit AGA Plus from the tray. In [vJoy 2.2.2.0 → Assets](https://github.com/BrunnerInnovation/vJoy/releases/tag/v2.2.2.0), run **vJoySetup_v2.2.2.0_Win10_Win11.exe**. Leave the defaults and restart Windows if prompted. SDK.zip is for developers.
 
-Close AGA Plus from the tray. Back up its folder and extract the new ZIP separately. Replace only **AGAPlus.exe** in your existing folder and launch it there. Your custom presets, car profiles and steering measurements stay in place.
+   Open **Start → Configure vJoy**. At the bottom left, tick **Enable vJoy** only if it is unchecked. Choose device **1** or a free ID. On the left under **Axes (max 8)** tick **X**. Leave **Enable Effects**, other axes and buttons alone. Click **Apply** if available and close the window. Keep **vJoy Feeder** closed.
 
-If you already have v1.4.0, the updater will not offer the same version again. To get automatic restarts, follow the manual steps above once.
+   Reopen AGA Plus. In **Diagnostics → Find axes**, choose the same vJoy ID marked **OK** and click **Apply devices** if needed. XInput 0 and vJoy #1 work together. Their numbers do not need to match.
 
-## Automatic updates
+3. **Check both bars outside a drive.** Move the stick past 20% each way, then release it. Both bars should follow the same direction and return to centre. Different percentages are normal. Wait for **Ready to bind**.
 
-After you approve an update, AGA Plus verifies the download against the GitHub SHA-256 digest. Bring AGA Plus to the foreground after driving, loading or calibration ends. “Done! Restarting now...” appears for two seconds. AGA Plus then closes, backs up your profile in `Backup-update-*.zip`, installs the new EXE and reopens automatically.
+4. **Bind the virtual wheel.** Open controls from EVO’s main menu. In **Gamepad → Steering**, clear only **L Stick** with the X. Keep throttle, brake and buttons. Open **Wheel**. In AGA Plus choose **Bind steering axis** and confirm. Within **8 seconds**, switch back to EVO and click the **Steering** binding. Release the stick and triggers. AGA sends a one-second pulse. Verify that the game picked **vJoy X**. If already bound, just check it.
 
-## Controllers
+5. **First drive.** Auto Calibration starts enabled on new profiles. On a new car, press **Drive**, keep EVO focused and stay parked with all controls released for about five seconds. Wait for the wheel to return to centre. **Brake to cancel.** Check centre and both directions before driving.
 
-| Controller | Setup |
+![Expected result when both devices respond](screenshots/ready-bind.png)
+
+## When setup stops
+
+| What you see | What to do |
 | --- | --- |
-| Xbox or compatible XInput | Connect before starting. Check a slot appears in the welcome screen. |
-| DualShock 4 / DualSense | In one controller mapper, select an Xbox-compatible XInput output for the pad. Verify AGA Plus itself sees an XInput slot. A game-specific mapping may be invisible outside the game. |
-| Switchable generic pad | Select XInput mode before connecting. DirectInput alone is unsupported. |
-| Multiple pads | In EVO → Diagnostics select a specific XInput slot and apply while stationary. Auto retains the first detected slot until restart. |
+| XInput red, vJoy green | Leave the driver alone. Try one pad via USB, select its XInput slot in Diagnostics and click Apply devices. If Windows sees the pad but AGA does not, check your mapper or HidHide access. |
+| vJoy red, XInput green | Check Enable vJoy at the bottom left, the device ID, then X under Axes. A grey Apply button can mean nothing changed. Reopen AGA Plus after installing the driver. |
+| Busy | Exit any other AGA Plus from the tray and close vJoy Feeder. Retry Reconnect vJoy. If another app needs that device, choose a free ID in both programs and bind that axis again. |
+| Driver mismatch or missing DLL | Repair the x64 driver using its installer, then restart Windows. Avoid loose DLL downloads. |
+| Bind steering axis is grey | Turn Assist on. Both devices must be green. Finish the steering test and open EVO control settings from the main menu, outside Drive. No telemetry in menus is normal. |
+| The pulse stops or EVO picks L Stick | Clear the incorrect binding. Release the stick, buttons and triggers. Check for stick drift in joy.cpl and click Steering with the mouse before the countdown ends. |
 
-If one pad appears twice, disable overlapping mappings. Check steering, brake and throttle separately while parked. For unreliable input, test one wired connection first.
+![Where to find vJoy setup in the wizard](screenshots/vjoy-install.png)
 
-## Axis assignment
+## Updating an existing copy
 
-Use [vJoy releases](https://github.com/BrunnerInnovation/vJoy/releases). The development PC had vJoy 2.2.2.0. Use Configure vJoy to enable X for a free device ID. Check the same number in AGA Plus and bind its X axis to steering in EVO. Keep one steering binding. Check centre and direction before enabling automatic motion.
+**Upgrading from v1.4.0?** Keep your current folder. Open **Settings → Check for updates** and choose **Update**. Once downloaded, leave the track and bring AGA Plus to the foreground. The revised v1.4.0 restarts automatically. On the first v1.4.0 build, **Cancel installation** means the update is queued. Exit AGA Plus from the tray, wait a few seconds and reopen it. Clicking Cancel removes the download.
 
-In **Gamepad → Steering**, click **X** beside **L Stick**. Click the **Wheel → Steering** binding, then move the left stick left or right. Confirm that EVO selected **vJoy X**.
+For a manual upgrade, exit AGA Plus, back up your folder and extract the ZIP elsewhere. Replace **only AGAPlus.exe** in the original folder. Keep your INI files, presets, car links, calibrations and EVO bindings. The in-app update also replaces only the executable. Older text guides in that folder may still describe v1.4.0.
 
-If EVO selected the physical stick, clear that assignment and use **Bind steering axis**. Open EVO control settings from the main menu, then confirm in AGA Plus and put EVO in axis capture within eight seconds. A one-second full-axis command follows. Esc in AGA Plus cancels. If the button is unavailable check gamepad, assistance, vJoy and telemetry in Diagnostics.
-
-[Calibration](CALIBRATION.md) · [Troubleshooting](TROUBLESHOOTING.md)
+[Calibration](CALIBRATION.md) / [Troubleshooting](TROUBLESHOOTING.md)

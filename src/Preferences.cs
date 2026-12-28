@@ -127,7 +127,9 @@ partial class AGA {
    updateSwitch.SetBounds(22,y+129,350,28);
    updateCheck.SetBounds(22,y+164,350,32);
    UpdateCaption();
-   int h=y+211;
+   newsButton.Text=T("What's new","Что нового");
+   newsButton.SetBounds(22,y+204,350,32);
+   int h=y+251;
    f.AutoScrollMinSize=new Size(384,h);
    f.ClientSize=new Size(area.Height<h+50?416:396,Math.Min(h,area.Height-50));
    if(f.Visible&&f.Top>=area.Top&&f.Bottom>area.Bottom)f.Top=Math.Max(area.Top,area.Bottom-f.Height);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
@@ -260,6 +260,7 @@ partial class AGA {
    try{Updates.DetectRollback();enabled=!File.Exists(root+"Updates.off");}catch(IOException){}catch(UnauthorizedAccessException){}
    if(File.Exists(root+"Update-error.txt"))updateState=4;
    updateSwitch=Check(preferences,"",0,enabled);
+   newsButton=Btn(preferences,"",22,0,350,delegate{ShowNews(preferences);});
    updateCheck=Btn(preferences,"",22,0,350,delegate{
     if(updateState==3){
      readyPending=false;updateHash=null;updateState=5;UpdateCaption();
@@ -276,7 +277,9 @@ partial class AGA {
     else if(updateState!=5)CheckUpdates(false);
    });};
    promptTimer.Tick+=delegate{
+    if(newsTimer.Enabled&&!readyPending)return;
     if(!readyPending&&(!promptPending||!updateSwitch.Checked)){promptTimer.Stop();return;}
+    if(setup!=null&&setup.Visible)return;
     if(!Visible||WindowState==FormWindowState.Minimized||(!ContainsFocus&&!preferences.ContainsFocus))return;
     if(!SafeToRestart())return;
     if(readyPending){
@@ -298,6 +301,7 @@ partial class AGA {
    Disposed+=delegate{promptTimer.Dispose();};
   }
   public void StartUpdates(){
+   StartNews();
    try{
     string helper=root+Updates.Helper;
     if(File.Exists(helper)&&new[]{root+Updates.Target,root+"AGAPlus.previous.exe"}.Any(f=>File.Exists(f)&&Updates.Hash(File.ReadAllBytes(f))==Updates.Hash(File.ReadAllBytes(helper))))File.Delete(helper);

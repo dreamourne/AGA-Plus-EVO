@@ -96,6 +96,7 @@ partial class AGA {
    Explain(gearButton,"Язык, окно, калибровка и диагностика.|Language, window, calibration and diagnostics.");
    Explain(quick,"Загрузить настройки руля. Режим дрифта включается отдельно.|Apply a steering preset. Drift mode is separate.");
    ExplainControls(preferences);
+   Explain(liveCalibration,tips[recalibrate.Text]);
    Explain(languageChoice,"Язык интерфейса и подсказок.|Language for controls and tooltips.");
    mixer.AccessibleName=T("Vibration effects","Эффекты вибрации");
    Explain(mixer,"Открыть настройки вибрации и вернуть значения по умолчанию.|Tune individual effects or restore vibration defaults.");
@@ -106,6 +107,7 @@ partial class AGA {
    Explain(folderButton,"Открыть папку с настройками, пресетами и замерами.|Open the folder containing settings, presets and measurements.");
    Explain(resetButton,"Создаёт резервную копию и возвращает исходные настройки. Замеры и пресеты сохраняются.|Back up and reset preferences. Keeps measurements and presets.");
    Explain(aboutButton,"Версия и справка по геймпадам.|Version and controller help.");
+   Explain(newsButton,"Показать изменения в установленной версии AGA Plus. Работает без интернета.|Review changes in your installed version of AGA Plus, even offline.");
    Explain(names,"Выбери пресет для привязки. Двойной щелчок сразу загрузит его.|Select a preset to link it. Double-click to load and apply.");
    Explain(name,"Имя пресета. Измени его перед сохранением, чтобы оставить оригинал.|Change the name before saving to keep the original preset.");
    Explain(rumble,"Нажмите для настройки эффектов вибрации.|Click to tune vibration effects.");
@@ -156,7 +158,7 @@ partial class AGA {
    hint.InitialDelay=450;hint.ReshowDelay=100;hint.AutoPopDelay=16000;hint.ShowAlways=true;
    english=EnglishPreference();
    CursorSetup();RefreshLanguage();
-   recalibrate.TextChanged+=delegate{Explain(recalibrate,tips[recalibrate.Text]);Explain(quickCalibration,tips[recalibrate.Text]);};
+   recalibrate.TextChanged+=delegate{Explain(recalibrate,tips[recalibrate.Text]);Explain(quickCalibration,tips[recalibrate.Text]);Explain(liveCalibration,tips[recalibrate.Text]);};
    ExplainAll();
    foreach(Control p in new Control[]{this,main,pages[1],pages[2],driftPanel,side,preferences})foreach(Control c in p.Controls){
     if(c is Slider||c is Level||c is SoftButton||c is Toggle){

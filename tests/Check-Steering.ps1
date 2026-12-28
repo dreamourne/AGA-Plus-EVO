@@ -11,6 +11,11 @@ foreach($line in Get-Content "$PSScriptRoot/rc4-regions.txt"){
  }
  # Verify the exact RC3 interlocks, then compare the enclosed steering code to Stable.
  if($file -eq 'Window.cs'){
+  if($from -eq '  Tuning CaptureTuning'){
+   $slot='return new Tuning{port=SessionPad(),enabled=enable.Checked'
+   if(!$s.Contains($slot)){throw 'Missing controller selector'}
+   $s=$s.Replace($slot,'return new Tuning{enabled=enable.Checked')
+  }
   $guard="    SceneTick(ref active,t,r);"+[char]10+"    UpdatePlus(ok,active,t,dt,r.raw);"
   $axis='AutoAxis(t,active&&(sweep.Busy||t<permitUntil),r.state'
   if(!$s.Contains($guard) -or !$s.Contains($axis)){throw 'Missing RC3 session gate'}

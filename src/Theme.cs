@@ -282,6 +282,12 @@ partial class AGA {
   ToolTip hint=new ToolTip();
   Font regular=new Font("Segoe UI",14,FontStyle.Regular,GraphicsUnit.Pixel),strong=new Font("Segoe UI Semibold",15,FontStyle.Regular,GraphicsUnit.Pixel);
   Font din=new Font("Bahnschrift",15,FontStyle.Regular,GraphicsUnit.Pixel),boldDin=new Font("Bahnschrift",16,FontStyle.Bold,GraphicsUnit.Pixel);
+  Button liveCalibration;
+  void SyncLiveCalibration(){
+   liveCalibration.Enabled=recalibrate.Enabled;
+   liveCalibration.Text=recalibrate.Text=="Recheck range"?"Recalibrate range":
+    recalibrate.Text=="Retry auto calibration"?"Retry calibration":recalibrate.Text;
+  }
   void LayoutTheme(){
    SuspendLayout();
    DoubleBuffered=true;Font=regular;ClientSize=new Size(728,706);
@@ -345,6 +351,12 @@ partial class AGA {
      case 535:c.Bounds=new Rectangle(23,651,154,32);break;
     }
    }
+   linkText.Width=158;
+   liveCalibration=Btn(side,"",187,296,154,delegate{if(recalibrate.Enabled)ManualMeasure();});
+   liveCalibration.Height=29;
+   recalibrate.EnabledChanged+=delegate{SyncLiveCalibration();};
+   recalibrate.TextChanged+=delegate{SyncLiveCalibration();};
+   SyncLiveCalibration();
    BuildVehicle();
    side.Controls.Add(rim);hint.SetToolTip(rim,"Output × 90° / normalized steering");
    foreach(Control a in side.Controls)original[a]=a.Bounds;

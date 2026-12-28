@@ -78,7 +78,7 @@ partial class AGA {
    if(error.StartsWith("Busy"))return "Close the other feeder or select a free ID.";
    switch(error){
     case "X axis missing":case "Device not configured":return "Enable a device and X in Configure vJoy.";
-    case "Driver disabled":return "Enable vJoy in Configure vJoy.";
+    case "Driver disabled":return "Check Enable vJoy at the bottom left of Configure vJoy.";
     case "Driver mismatch":case "Incompatible vJoy API":return "Repair vJoy x64 and restart Windows.";
     case "Missing vJoy x64 DLL":case "Cannot load vJoy x64 DLL":return "Install vJoy x64 and restart AGA Plus.";
     default:return "Check the device in Configure vJoy. Retry.";

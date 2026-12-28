@@ -18,8 +18,21 @@ partial class AGA {
   string before=root;
   root=Path.Combine(before,"Тест без настроек")+Path.DirectorySeparatorChar;
   Directory.CreateDirectory(root);
+  string newsDir=Directory.CreateDirectory(Path.Combine(root,"News")).FullName;
+  string marker=Path.Combine(newsDir,"Update-installed.txt");
+  Expect(!ReleaseNotice.Pending(newsDir,"1.4.1"),"clean install skips changelog");
+  File.WriteAllText(marker,"v1.4.1");
+  Expect(ReleaseNotice.Pending(newsDir,"1.4.1"),"successful update schedules changelog");
+  Expect(!ReleaseNotice.Pending(newsDir,"1.4.0"),"rollback skips newer notes");
+  ReleaseNotice.Mark(newsDir,"1.4.1");
+  Expect(!ReleaseNotice.Pending(newsDir,"1.4.1")&&File.ReadAllText(marker)=="v1.4.1","once per version and rollback marker intact");
+  File.WriteAllText(marker,"v1.4.2");
+  Expect(ReleaseNotice.Pending(newsDir,"1.4.2"),"next release shows its own notes");
+  File.WriteAllText(Path.Combine(newsDir,"Welcome.rc2"),"1");
+  File.WriteAllText(Path.Combine(newsDir,"VERSION.txt"),"AGA Plus 1.4.2 / Windows x64");
+  Expect(ReleaseNotice.Pending(newsDir,"1.4.3"),"manual EXE upgrade detected");
   Expect(PrepareFolder()==null,"writable folder");Expect(recovery==""&&pad==-1&&id==1,"clean start, Unicode path");
-  Expect(File.ReadAllLines(root+"Plus.ini")[7]=="False"&&File.ReadAllLines(root+"Plus.ini")[8]=="True","auto motion opt-in, correction enabled");
+  Expect(File.ReadAllLines(root+"Plus.ini")[7]=="True"&&File.ReadAllLines(root+"Plus.ini")[8]=="True","auto calibration and correction on by default");
   Expect(File.ReadAllLines(root+"Plus.ini")[4]=="100"&&File.ReadAllLines(root+"Vibration.ini")[4]=="0","new vibration defaults");
   AtomicText(root+"Vibration.ini","bogus");ValidateSettings();
   Expect(File.ReadAllLines(root+"Vibration.ini").Length==6,"repair damaged vibration settings");
@@ -42,16 +55,11 @@ partial class AGA {
   }
   var originalCulture=Thread.CurrentThread.CurrentUICulture;
   Thread.CurrentThread.CurrentUICulture=new System.Globalization.CultureInfo("ru-RU");
-  Welcome(delegate(Form form){
-   Expect(english,"English first run on Russian Windows UI culture");
-   form.StartPosition=FormStartPosition.Manual;form.Location=new Point(-5000,-5000);form.ShowInTaskbar=false;form.Show();
-   foreach(Control c in form.Controls)if(c is CheckBox&&c.Enabled)throw new Exception("Auto enabled without devices");
-   for(int i=0;i<2;i++){
-    Screenshot(form,english?"welcome":"welcome-ru");
-    foreach(Control c in form.Controls)if(c is Button&&c.Left==360)((Button)c).PerformClick();
-   }
-   form.Close();
-  });
+  var defaults=File.ReadAllLines(root+"Plus.ini");
+  File.WriteAllLines(root+"Plus.ini",new ArraySegment<string>(defaults,0,7));
+  using(var legacy=new PanelForm(false))legacy.TestLegacyProfile();
+  File.WriteAllLines(root+"Plus.ini",defaults);
+  using(var panel=new PanelForm(false))panel.TestSetup();
   Thread.CurrentThread.CurrentUICulture=originalCulture;
   Expect(!File.Exists(root+"Welcome.rc2"),"cancel welcome without devices");
   using(var f=new PanelForm(false))f.TestPages();
@@ -70,6 +78,117 @@ partial class AGA {
   }
  }
  partial class PanelForm {
+  public void TestLegacyProfile(){
+   Expect(!autoCal.Checked&&File.ReadAllLines(root+"Plus.ini").Length==7,"legacy profile keeps previous manual calibration mode");
+  }
+  public void TestSetup(){
+   Expect(english,"English first run on Russian Windows UI culture");
+   var tracker=new PadRecovery();
+   var scan=new PadInventory{mask=1,neutralMask=1};
+   var reading=new Reading{found=true,slot=0,connected=true,status="Connected"};
+   Action<int,double,int,bool> observe=delegate(int selected,double when,int mask,bool safe){
+    reading.time=scan.time=when;scan.mask=scan.neutralMask=mask;
+    tracker.Observe(selected,reading,scan,when,safe);
+   };
+   observe(-1,1,1,true);reading.found=false;
+   observe(-1,2,2,false);observe(-1,5,2,false);
+   Expect(tracker.Port(-1)==-1,"no slot change during driving");
+   observe(-1,6,6,true);observe(-1,9,6,true);
+   Expect(tracker.Port(-1)==-1,"ambiguous pads remain unselected");
+   observe(-1,10,2,true);observe(-1,12,2,true);
+   Expect(tracker.Port(-1)==1&&tracker.Port(0)==0,"automatic slot recovery and manual priority");
+   tracker.Reset();reading.found=true;observe(-1,13,3,true);
+   reading.found=false;observe(-1,14,2,true);observe(-1,17,2,true);
+   Expect(tracker.Port(-1)==-1,"do not take over previously connected second pad");
+   tracker.Reset();reading.found=true;observe(-1,18,1,true);
+   reading.found=false;observe(-1,19,2,true);reading.time=scan.time=22;scan.neutralMask=0;
+   tracker.Observe(-1,reading,scan,22,true);
+   Expect(tracker.Port(-1)==-1&&!PadRecovery.Neutral(new State{x=short.MinValue}),"non-neutral replacement rejected");
+   foreach(bool en in new[]{true,false}){
+    english=en;
+    var input=new Reading{slot=-1,status="Missing vJoy x64 DLL"};
+    inventory=new PadInventory();
+    using(var form=BuildSetup(delegate{input.time=watch.Elapsed.TotalSeconds;return input;})){
+     form.StartPosition=FormStartPosition.Manual;form.Location=new Point(-5000,-5000);form.ShowInTaskbar=false;form.Show();
+     var next=(Button)form.Controls["NextStep"];var tick=(Action)form.Tag;
+     var action=(Button)form.Controls["StepAction"];
+     var xl=(DeviceLight)form.Controls["InputLight"];var vl=(DeviceLight)form.Controls["OutputLight"];
+     Expect(!xl.Online&&!vl.Online,"both missing devices red");
+     input.connected=true;tick();Expect(!xl.Online&&vl.Online,"vJoy only");
+     input.connected=false;tick();
+     string suffix=en?"":"-ru";
+     Screenshot(form,"welcome"+suffix);
+     input.found=true;input.slot=0;inventory.mask=1;inventory.name="Xbox Wireless Controller";tick();
+     Expect(xl.Online&&!vl.Online,"XInput only");
+     Screenshot(form,"pad-ready"+suffix);
+     next.PerformClick();Screenshot(form,"driver"+suffix);
+     next.PerformClick();tick();
+     Expect(!next.Enabled,"binding locked without vJoy");
+     input.connected=true;input.status="Connected";tick();
+     Expect(xl.Online&&vl.Online,"both devices green");
+     input.raw=.7;input.value=-.4;tick();input.raw=-.7;input.value=-.42;tick();
+     Screenshot(form,"steering-test"+suffix);
+     input.raw=input.value=0;tick();Thread.Sleep(300);tick();
+     Expect(!next.Enabled,"wrong direction cannot pass");
+     input.raw=.8;input.value=.64;tick();
+     Expect(!next.Enabled,"centre required");
+     input.raw=input.value=0;tick();Thread.Sleep(300);tick();
+     Expect(next.Enabled,"paired left right and centre unlock next step");
+     Screenshot(form,"ready-bind"+suffix);
+     next.PerformClick();Screenshot(form,"bind"+suffix);
+     Expect(!action.Enabled,"no bind outside settings");
+     input.connected=false;tick();
+     Expect(xl.Online&&!vl.Online,"vJoy disconnect updates light on binding page");
+     Expect(!action.Enabled,"lost vJoy stops wizard binding");
+     next.PerformClick();Screenshot(form,"setup-calibration"+suffix);
+     Expect(autoCal.Checked,"wizard defaults to auto calibration without a prompt");
+     action.PerformClick();tick();
+     Expect(!autoCal.Checked&&File.ReadAllLines(root+"Plus.ini")[7]=="False","wizard saves opt-out");
+     action.PerformClick();tick();
+     Expect(autoCal.Checked&&File.ReadAllLines(root+"Plus.ini")[7]=="True","wizard enables without confirmation");
+     form.Close();
+    }
+    using(var help=VJoyGuide()){
+     help.StartPosition=FormStartPosition.Manual;help.Location=new Point(-5000,-5000);help.Show();
+     Screenshot(help,en?"vjoy-install":"vjoy-install-ru");
+     help.Close();
+    }
+    using(var guide=SetupMovie()){
+     guide.StartPosition=FormStartPosition.Manual;guide.Location=new Point(-5000,-5000);guide.Show();
+     TutorialCanvas canvas=null;Button forward=null;
+     foreach(Control child in guide.Controls){
+      if(child is TutorialCanvas)canvas=(TutorialCanvas)child;
+      if(child is Button&&child.Left==145)forward=(Button)child;
+     }
+     var buffered=typeof(Control).GetProperty("DoubleBuffered",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance);
+     Expect(canvas!=null&&forward!=null&&(bool)buffered.GetValue(canvas,null),"tutorial uses buffered rendering");
+     int frames=0;
+     // Off-screen windows may not receive WM_PAINT. Count timer invalidations
+     // and explicitly render each frame for the test.
+     canvas.Invalidated+=delegate{frames++;};
+     for(int page=0;page<6;page++){
+      int start=frames;
+      using(var frame=new Bitmap(canvas.Width,canvas.Height)){
+       for(int i=0;i<4;i++){Thread.Sleep(40);Application.DoEvents();canvas.DrawToBitmap(frame,canvas.ClientRectangle);}
+      }
+      Expect(frames>=start+2,"tutorial animated page "+page+" "+(en?"EN":"RU"));
+      if(page==0){
+       Thread.Sleep(4100);Application.DoEvents();
+       foreach(Control child in guide.Controls)if(child is Button&&child.Left==24)
+        Expect(!child.Enabled,"first tutorial page stays after animation");
+       foreach(Control child in guide.Controls)if(child is Button&&child.Left==266)((Button)child).PerformClick();
+       int beforeReplay=frames;Thread.Sleep(80);Application.DoEvents();
+       Expect(frames>beforeReplay,"replay starts animation again");
+      }
+      Expect(forward.Enabled==(page<5),"manual navigation stops at last step");
+      Screenshot(guide,(en?"movie":"movie-ru")+(page==0?"":"-"+page));
+      forward.PerformClick();
+     }
+     guide.Close();
+    }
+   }
+   english=true;
+  }
   public void TestPages(){
    string tag="[2026-12-25 12:30:00.500] [gameface] [info] ";
    string hud=tag+"goTo hud.html coui://uiresources/ingame.html  //  main/main ";
@@ -135,24 +254,46 @@ partial class AGA {
    power.Value=75;Expect(rumble.Checked,"vibration on");power.Value=0;Expect(!rumble.Checked,"vibration off");
    power.Value=100;
    Expect(mixer.Left>power.Right && mixer.Parent==side,"main vibration shortcut");
-   Expect(rangeSwitch.Checked&&autoGeo.Checked&&traction.Checked&&!autoCal.Checked,"advanced defaults");
+   Expect(rangeSwitch.Checked&&autoGeo.Checked&&traction.Checked&&autoCal.Checked,"advanced defaults");
    Choose(2);
    Expect(!quickCalibration.Enabled,"EVO button blocked offline");
+   Expect(!liveCalibration.Enabled,"telemetry shortcut blocked offline");
    recalibrate.Enabled=true;
    foreach(string title in new[]{"Recheck range","Retry auto calibration","Cancel calibration","Recalibrate steering"}){
     recalibrate.Text=title;
     Expect(quickCalibration.Enabled&&quickCalibration.Text==title&&hint.GetToolTip(quickCalibration)==hint.GetToolTip(recalibrate),"EVO mirror "+title);
+    Expect(liveCalibration.Enabled&&hint.GetToolTip(liveCalibration)==hint.GetToolTip(recalibrate),"live shortcut mirrors "+title);
+    if(title=="Recheck range")Expect(liveCalibration.Text=="Recalibrate range","range shortcut label");
    }
    calibration.Select("testEvoCar");
    scene=Page.Garage;quickCalibration.PerformClick();Expect(!calibration.armed,"manual calibration blocked in garage");
    scene=Page.Drive;autoCal.Checked=false;
    quickCalibration.PerformClick();Expect(calibration.armed,"manual calibration from EVO");
    quickCalibration.PerformClick();Expect(!calibration.armed,"cancel from EVO");scene=Page.Unknown;
+   Choose(0);liveCalibration.PerformClick();Expect(!calibration.armed,"live shortcut blocked outside Drive");
+   scene=Page.Drive;liveCalibration.PerformClick();Expect(calibration.armed,"live shortcut starts measurement from Assist");
+   liveCalibration.PerformClick();Expect(!calibration.armed,"live shortcut cancels measurement");
+   autoCal.Checked=true;calibration.degrees=32;seen=3;output=true;feed.speed=10;
+   LockUI(true,true,20);
+   Expect(!liveCalibration.Enabled,"range shortcut blocked in motion");
+   feed.speed=0;LockUI(true,true,20);
+   Expect(liveCalibration.Enabled&&liveCalibration.Text=="Recalibrate range","range shortcut available while parked");
+   liveCalibration.PerformClick();
+   Expect(sweep.Forced(calibration),"range measurement requested for current car");
+   autoCal.Checked=false;
+   scene=Page.Unknown;Choose(2);
    calibration.Select("");
    recalibrate.Enabled=false;Expect(!quickCalibration.Enabled,"disabled again");
    foreach(string mode in new[]{"teal","race","presets","extra"}){
     Choose(0);Demo(mode);Screenshot(this,mode);
    }
+   foreach(bool en in new[]{true,false}){
+    english=en;RefreshLanguage();Demo(en?"teal":"race");
+    Readouts(0,0,0,0,true);reading.Text="Pad 0    /    0 km/h    /    0% → 0%";
+    recalibrate.Text="Recheck range";recalibrate.Enabled=true;
+    Screenshot(this,en?"live-range":"live-range-ru");recalibrate.Enabled=false;
+   }
+   english=true;RefreshLanguage();
    Choose(0);Demo("drift");Screenshot(this,"drift");
    Choose(0);english=false;RefreshLanguage();Demo("drift");Screenshot(this,"drift-ru");
    driftSwitch.Checked=false;Demo("race");Screenshot(this,"race-ru");
@@ -160,6 +301,13 @@ partial class AGA {
     ChangeLanguage(en);Skin(!en,false);OpenPreferences();preferences.Location=new Point(-5000,-5000);
     Expect(!expanded&&!autoGeo.Visible&&autoCal.Visible,"advanced initially collapsed");
     Screenshot(preferences,en?"settings":"settings-ru");
+    using(var news=NewsDialog()){
+     news.StartPosition=FormStartPosition.Manual;news.Location=new Point(-5000,-5000);
+     news.Shown+=delegate{news.BeginInvoke(new Action(delegate{
+      Screenshot(news,en?"whats-new":"whats-new-ru");news.AcceptButton.PerformClick();
+     }));};
+     Expect(news.ShowDialog(preferences)==DialogResult.OK,"release notes "+(en?"EN":"RU"));
+    }
     more.PerformClick();Expect(expanded&&rangeSwitch.Visible&&traction.Visible&&autoGeo.Visible,"advanced opens");
     Screenshot(preferences,en?"advanced":"advanced-ru");
     updateTag="v1.4.2";

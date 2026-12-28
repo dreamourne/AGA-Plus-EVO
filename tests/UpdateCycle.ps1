@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 Push-Location "$PSScriptRoot/.."
 try{
  $d=(New-Item -ItemType Directory -Path (Join-Path $TestRoot ("AGA 1.4 Тест "+[guid]::NewGuid().ToString('N')))).FullName
- $zip=(Resolve-Path "dist/AGA-Plus-v1.4.0-Portable.zip").Path
+ $zip=(Resolve-Path "dist/AGA-Plus-v1.4.1-Portable.zip").Path
  $sha=((Get-Content dist/SHA256SUMS.txt -First 1).Split(' ')[0]).ToLowerInvariant()
  if((Get-FileHash $zip).Hash -ne $sha){throw 'ZIP hash'}
  $files=(Get-ChildItem src/*.cs).FullName
@@ -26,7 +26,7 @@ try{
  $old=(Get-FileHash "$d/AGAPlus.exe").Hash
  $expected=(Get-FileHash dist/AGA-Plus/AGAPlus.exe).Hash
  foreach($scenario in 'damage','normal'){
-  & "$d/AGAPlus.exe" $zip $sha v1.4.0 $scenario
+  & "$d/AGAPlus.exe" $zip $sha v1.4.1 $scenario
   if($LASTEXITCODE){throw "launch $scenario $LASTEXITCODE"}
   for($i=0;$i -lt 120;$i++){
    if((Test-Path "$d/Update-error.txt") -or (Test-Path "$d/Update-installed.txt")){break}

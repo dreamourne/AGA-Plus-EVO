@@ -26,7 +26,7 @@ partial class AGA {
     if(args.Length==0)MessageBox.Show("Extract the ZIP to a writable folder, e.g. Documents. Check access to INI files.\nРаспакуйте ZIP в доступную для записи папку, например Документы. Проверьте доступ к INI.\n"+exStart.Message,Build);
     return 2;
    }
-   if(args.Length==0&&!File.Exists(root+"Welcome.rc2")&&!Welcome())return 0;
+
    bool test=args.Length>0 && args[0]=="check";
    
    using(PanelForm f=new PanelForm(false)){
@@ -47,7 +47,9 @@ partial class AGA {
      f.StartPosition=FormStartPosition.Manual;f.Location=new Point(-5000,-5000);f.ShowInTaskbar=false;f.Show();Application.DoEvents();f.TickLoop(null,EventArgs.Empty);if(args.Length>2)f.Demo(args[2]);Application.DoEvents();using(Bitmap b=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(b,new Rectangle(0,0,f.Width,f.Height));b.Save(args[1]);}return 0;
     }
     timeBeginPeriod(1);
-    try{f.StartDevices();f.StartUpdates();Application.Run(f);}finally{timeEndPeriod(1);} }finally{f.DisposePlus();}
+    try{f.StartDevices();
+     if(!File.Exists(root+"Welcome.rc2"))f.Shown+=delegate{f.BeginInvoke(new Action(f.OpenSetup));};
+     f.StartUpdates();Application.Run(f);}finally{timeEndPeriod(1);} }finally{f.DisposePlus();}
    }
    return 0;
   }catch(Exception ex){Console.Error.WriteLine(ex.Message);if(args.Length==0)MessageBox.Show(ex.Message);return 1;}
@@ -245,7 +247,7 @@ partial class AGA {
    BuildPlus(pin);BuildDrift();LayoutTheme();Choose(0);BuildPreferences();HelpSetup();
    info.TextChanged+=delegate{if(info.Text.StartsWith("Saved")||info.Text.Contains("saved")||info.Text.StartsWith("Loaded"))noticeUntil=watch.Elapsed.TotalSeconds+2;};
    if(recovery!=""){info.Text="Settings restored. See Diagnostics";noticeUntil=8;}
-   timer.Interval=15;timer.Tick+=TickLoop;timer.Tick+=delegate{CursorTick();UpdateVehicle();};Shown+=delegate{timer.Start();};
+   timer.Interval=15;timer.Tick+=TickLoop;timer.Tick+=delegate{DetectPads();};timer.Tick+=delegate{CursorTick();UpdateVehicle();};Shown+=delegate{timer.Start();};
    FormClosed+=delegate{timer.Dispose();StopDevices();feed.Dispose();};
   }
   Button binding,quickCalibration;
@@ -255,7 +257,7 @@ partial class AGA {
   string lastEvent="Ready";
 
   Tuning CaptureTuning(double t){
-   return new Tuning{enabled=enable.Checked,geometry=autoGeo.Checked,traction=traction.Checked,
+   return new Tuning{port=SessionPad(),enabled=enable.Checked,geometry=autoGeo.Checked,traction=traction.Checked,
     scale=EffectiveRange(),degrees=Lock(),drive=Current,drift=(int[])slide.p.Clone(),reset=resetVersion,session=sessionVersion,
     retry=retryVersion,until=t+.09};
   }

@@ -108,7 +108,8 @@ partial class AGA {
     string[] opt=File.ReadAllLines(options);int x;
     if(opt.Length>=7){
      if(opt.Length>=9)rangeSwitch.Checked=opt[8]=="True";
-     if(opt.Length>=8)autoCal.Checked=opt[7]=="True";
+     // Legacy seven-line profiles had no auto-calibration option and ran with it off.
+     autoCal.Checked=opt.Length>=8&&opt[7]=="True";
      autoGeo.Checked=opt[0]=="True";traction.Checked=opt[1]=="True";
      if(int.TryParse(opt[4],out x))power.Value=opt[3]=="True"?(int)C(x,0,100):0;
      if(int.TryParse(opt[5],out x))alpha.Value=(int)C(x,45,100);
@@ -122,11 +123,6 @@ partial class AGA {
    power.ValueChanged+=delegate{Remember();};
    foreach(CheckBox box in new[]{autoGeo,traction,pin,autoCal,rangeSwitch})box.CheckedChanged+=delegate{Remember();};
    rangeSwitch.CheckedChanged+=delegate{if(!rangeSwitch.Checked&&sweep.Busy)CancelAction("Range disabled");};
-   autoCal.AutoCheck=false;
-   autoCal.Click+=delegate{
-    if(autoCal.Checked){autoCal.Checked=false;return;}
-    if(MessageBox.Show(preferences,L("On an uncalibrated car the virtual steering axis will turn fully right and return to centre while stationary. Enable this in both modes?"),Build,MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes)autoCal.Checked=true;
-   };
    FormClosed+=delegate{DisposePlus();};ready=true;
   }
   Button expand;

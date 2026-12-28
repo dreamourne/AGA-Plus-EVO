@@ -4,19 +4,19 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Reflection;
-[assembly:AssemblyVersion("1.4.0.0")]
-[assembly:AssemblyFileVersion("1.4.0.0")]
+[assembly:AssemblyVersion("1.4.1.0")]
+[assembly:AssemblyFileVersion("1.4.1.0")]
 #if UPDATE_TEST
-[assembly:AssemblyInformationalVersion("1.4.0-test.1")]
+[assembly:AssemblyInformationalVersion("1.4.1-test.1")]
 #else
-[assembly:AssemblyInformationalVersion("1.4.0")]
+[assembly:AssemblyInformationalVersion("1.4.1")]
 #endif
 [assembly:AssemblyProduct("AGA Plus")]
 partial class AGA {
 #if UPDATE_TEST
- const string Build="AGA Plus 1.4.0 Test";
+ const string Build="AGA Plus 1.4.1 Test";
 #else
- const string Build="AGA Plus 1.4.0";
+ const string Build="AGA Plus 1.4.1";
 #endif
  partial class Feed {
   public double Age(double t){return first?-1:(t-changed)*1000;}

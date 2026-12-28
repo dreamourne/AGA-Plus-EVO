@@ -33,6 +33,8 @@ partial class AGA {
    var b=new StringBuilder();
    b.AppendLine(Build+"   /   Windows x64");
    b.AppendLine("vJoy = "+Hardware.versions);
+   b.AppendLine("Visible XInput slots = "+inventory.Slots);
+   b.AppendLine("Pad selection = "+(pad<0?"Auto":pad.ToString())+" / session = "+SessionPad());
    b.AppendLine(feedback.OutputStats);
    b.AppendLine("Requested motors L/R = "+feedback.lowCommand+"% / "+feedback.highCommand+"%");
    b.AppendLine("Requested LT/RT = "+feedback.ltCommand+"% / "+feedback.rtCommand+"% (WGI status "+feedback.TriggerStatus+")");
@@ -89,7 +91,8 @@ partial class AGA {
    if(diagnostics!=null&&!diagnostics.IsDisposed){diagnostics.Activate();return;}
    Form f=diagnostics=new Form{Text=Build+"   /   "+L("Diagnostics"),Icon=Icon,BackColor=ink,ForeColor=Color.White,Font=new Font("Segoe UI",14,FontStyle.Regular,GraphicsUnit.Pixel),
     FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(548,606),AutoScroll=true};
-   f.Controls.Add(new Label{Text=L("DIAGNOSTICS    /    LIVE"),Font=new Font("Segoe UI",13,FontStyle.Bold),ForeColor=hot,Bounds=new Rectangle(18,14,500,29)});
+   f.Controls.Add(new Label{Text=L("DIAGNOSTICS    /    LIVE"),Font=new Font("Segoe UI",13,FontStyle.Bold),ForeColor=hot,Bounds=new Rectangle(18,14,290,29)});
+   DiagnosticButton(f,T("Setup wizard","Мастер настройки"),322,7,206,delegate{f.Close();OpenSetup();});
    var names=Names();readouts=new Label[names.Length];
    for(int i=0;i<names.Length;i++){
     int y=50+28*i;
@@ -144,14 +147,19 @@ partial class AGA {
     var lines=new System.Collections.Generic.List<string>(File.ReadAllLines(path));
     lines.RemoveAll(l=>l.StartsWith("Pad=")||l.StartsWith("VJoy="));
     lines.Add("Pad="+pad);lines.Add("VJoy="+id);
-    Atomic(path,lines);retryVersion++;resetVersion++;
+    Atomic(path,lines);recoveryPad.Reset();retryVersion++;resetVersion++;
    }catch{pad=oldPad;id=oldId;throw;}
   }
   void DiagnosticsTick(Reading r,double t){
    if(diagnostics==null||diagnostics.IsDisposed||t<redraw)return;
    axisHelp.Text=(r==null?T("Waiting for device status","Ожидание состояния устройств"):L(Hardware.Advice(r.status)))+"\n"+(r!=null&&r.status=="Driver mismatch"?Hardware.versions:T("Find axes marks usable IDs with OK. Park before changing.","Поиск отметит оси меткой OK. Меняйте только на стоянке."));
+   var detected=inventory;
+   if(r!=null&&(!r.found||PadInventory.Only(detected.mask)<0&&detected.mask!=0))
+    axisHelp.Text=detected.Hint(r)+"\nXInput   /   "+detected.Slots+(detected.tools==""?"":"    "+detected.tools);
+   else if(r!=null&&r.connected)axisHelp.Text=BindAdvice(r,t)+"\nXInput   /   "+detected.Slots;
    UpdateTest(r,t);
    redraw=t+.15;string[] text=Metrics(r,t);
+   if(r!=null&&r.found&&detected.name!=""&&PadInventory.Only(detected.mask)==r.slot)text[0]="XInput "+r.slot+"   /   "+detected.name;
    for(int i=0;i<text.Length;i++)readouts[i].Text="  "+(i==3?text[i]:L(text[i]));
   }
  }

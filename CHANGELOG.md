@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1
+
+**This release focuses on first-time setup.** If AGA Plus says “Waiting for gamepad” or EVO keeps picking the left stick, the new wizard helps you check each connection and bind vJoy X under Wheel. If steering already works, keep your current bindings.
+
+The **Setup wizard** checks XInput and vJoy separately. Green means connected. A red indicator tells you which device needs attention. Open **EVO → Diagnostics → Setup wizard** at any time. Use **Next**, **Back** and **Replay** to follow the offline tutorial.
+
+**Auto** can recover a single replacement XInput slot outside a drive. Manual selection stays fixed. New profiles start with Auto Calibration on. While parked, you can recheck steering range below the telemetry graph. Read the changes again in **Settings → What's new**.
+
+Existing calibration files and preferences are retained. Older seven-line profiles without an automatic calibration field stay manual. [Upgrade instructions](README.md#updating-an-existing-installation).
+
 ## 1.4.0
 
 ### Input and feedback
